@@ -1,6 +1,6 @@
 ---
-title: Week 6 (Regularization: Bias-Variance, L2, Early Stopping, Dropout)
-summary: Week 6 from first principles: bias-variance decomposition, train vs test error, L2, augmentation, sharing and tying, input and output noise, early stopping, ensembles and dropout with worked examples.
+title: Week 6 (Regularization: Bias-Variance, Train vs Test Error, L2, Augmentation, Noise, Early Stopping, Ensembles, Dropout)
+summary: Week 6 from first principles in lesson order: bias and variance, training vs test error, estimating the true error from test data, true error vs model complexity (Stein's lemma), L2 (and L1), augmentation and parameter sharing, noise at inputs and outputs, early stopping, ensembles and dropout, with past-paper traces.
 tags: [deep-learning, quiz-2, week-6]
 color: blue
 order: 6
@@ -11,23 +11,25 @@ order: 6
 
 ## Contents
 
-- **Week 6 — Bias-variance trade-off, L2 regularization, early stopping, dataset augmentation, parameter sharing and tying, injecting noise, ensembles, dropout** ✓
+- **Week 6 — Bias-variance trade-off, train vs test error, L2 regularization, dataset augmentation and parameter sharing, injecting noise, early stopping, ensembles, dropout** ✓
   - 6.0 Week-6 map
-  - 6.1 Bias and variance
-  - 6.2 Train error vs test error (why training error lies)
-  - 6.3 L2 regularization
-  - 6.4 Dataset augmentation
-  - 6.5 Parameter sharing and tying
-  - 6.6 Injecting noise at the input
-  - 6.7 Injecting noise at the output (label smoothing)
-  - 6.8 Early stopping
-  - 6.9 Ensemble methods
-  - 6.10 Dropout
-  - 6.11 Week-6 exam toolkit & practice set
+  - 6.1 Introduction to bias and variance
+  - 6.2 Training error vs test error
+  - 6.3 Estimate error from test data
+  - 6.4 True error vs model complexity
+  - 6.5 L2 regularization
+  - 6.6 Dataset augmentation and parameter sharing
+  - 6.7 Injecting noise at inputs
+  - 6.8 Injecting noise at outputs
+  - 6.9 Early stopping
+  - 6.10 Ensemble methods
+  - 6.11 Dropout
+  - 6.12 Week-6 exam toolkit & practice set
 
+> [!NOTE]
+> Sections now follow the lesson plan (L6.1–L6.11). The Stein's-lemma derivation that used to be §6.2 is in §6.4 (true error vs model complexity); §6.2 and §6.3 are new.
 
 ---
-
 
 ## 6.0 Week-6 map
 
@@ -89,7 +91,7 @@ order: 6
 
 ---
 
-## 6.1 Bias and variance
+## 6.1 Introduction to bias and variance
 
 ### 6.1.1 Setup (the course's thought experiment)
 
@@ -208,11 +210,301 @@ Truth $f(x_0)=3$, noise $\sigma^2=0.5$. Four models trained on four datasets pre
 
 As complexity grows, training error keeps falling, while test error first falls (bias dropping) and then rises (variance exploding). The best model sits at the bottom of the test-error U. Regularization lets us use a complex model but pull it back toward that bottom.
 
+### 6.1.5 [Exam] Bias and variance of a fitted line at one point
+
+The past papers give a handful of fitted models and ask for the bias and variance **at one input**. Recipe: list the predictions, take their mean, compare it with the truth, then measure the spread.
+
+**[Ex] Quiz 2.** The truth is $y=1$ at $x=2$. Three lines trained on three samples predict $\hat f_1(2)=1.1$, $\hat f_2(2)=0.9$, $\hat f_3(2)=1.0$.
+
+<div class="fig" role="img" aria-label="Three straight-line fits and their predictions at x = 2">
+<svg viewBox="0 0 640 270" width="640" style="font-family:var(--font)" aria-hidden="true">
+<text x="320" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">predictions of three fitted models</text>
+<line x1="70" y1="226" x2="570" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="139.6" x2="570" y2="139.6" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="53.3" x2="570" y2="53.3" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="195" y1="36" x2="195" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="320" y1="36" x2="320" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="445" y1="36" x2="445" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="570" y1="36" x2="570" y2="226" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="226" x2="570" y2="226" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="226" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="70" y="241" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="195" y="241" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<text x="320" y="241" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">2</text>
+<text x="445" y="241" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">3</text>
+<text x="570" y="241" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">4</text>
+<text x="63" y="230" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="63" y="143.6" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<text x="63" y="57.3" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">2</text>
+<text x="320" y="257" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">x</text>
+<polyline points="70,226 570,53.3" fill="none" style="stroke:var(--fg-2);stroke-width:2;stroke-linejoin:round;stroke-dasharray:6 4"/>
+<polyline points="70,226 570,36" fill="none" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<polyline points="70,208.7 570,87.8" fill="none" style="stroke:var(--green-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<polyline points="70,217.4 570,61.9" fill="none" style="stroke:var(--yellow-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<line x1="320" y1="226" x2="320" y2="36" style="stroke:var(--line-strong);stroke-width:1;stroke-linecap:round;stroke-dasharray:3 3"/>
+<circle cx="320" cy="131" r="4.5" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="320" cy="148.3" r="4.5" style="fill:var(--green-ink);stroke:var(--green-ink);stroke-width:1"/>
+<circle cx="320" cy="139.6" r="4.5" style="fill:var(--yellow-ink);stroke:var(--yellow-ink);stroke-width:1"/>
+<circle cx="320" cy="139.6" r="3" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<line x1="82.5" y1="40.6" x2="104.5" y2="40.6" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linecap:round"/>
+<text x="110.5" y="44.6" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:600">f̂₁: predicts 1.1 at x = 2</text>
+<line x1="82.5" y1="56.6" x2="104.5" y2="56.6" style="stroke:var(--green-ink);stroke-width:2.2;stroke-linecap:round"/>
+<text x="110.5" y="60.6" text-anchor="start" style="fill:var(--green-ink);font-size:11px;font-weight:600">f̂₂: predicts 0.9</text>
+<line x1="82.5" y1="72.6" x2="104.5" y2="72.6" style="stroke:var(--yellow-ink);stroke-width:2.2;stroke-linecap:round"/>
+<text x="110.5" y="76.6" text-anchor="start" style="fill:var(--yellow-ink);font-size:11px;font-weight:600">f̂₃: predicts 1.0</text>
+<line x1="82.5" y1="88.6" x2="104.5" y2="88.6" style="stroke:var(--fg-2);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:6 4"/>
+<text x="110.5" y="92.6" text-anchor="start" style="fill:var(--fg-2);font-size:11px;font-weight:600">truth f(x) = x/2: f(2) = 1</text>
+</svg>
+<p class="fig-cap">Three lines fitted on three different training samples. At x = 2 they predict 1.1, 0.9 and 1.0, while the truth is f(2) = 1. Their mean is exactly 1, so the bias is 0; their spread around that mean, (0.1² + 0.1² + 0²)/3 = 0.0067, is the variance.</p>
+</div>
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | mean prediction $\bar f(2)=\frac{1.1+0.9+1.0}{3}$ | 1.0 |
+| 2 | bias $=\bar f(2)-f(2)=1.0-1$ | **0** |
+| 3 | deviations from the mean | $0.1,\ -0.1,\ 0$ |
+| 4 | variance $=\frac{0.1^2+0.1^2+0^2}{3}$ | **0.0067** |
+
+> [!WARNING]
+> **Population, not sample variance.** The course divides by the number of models $k$ (here 3), not by $k-1$. Dividing by 2 would give 0.01, a wrong option that the paper likes to include.
+
+### 6.1.6 [Exam] Variance averaged over several test points
+
+When the paper gives the predictions of several models at **several** test points, compute the variance **at each point separately** (spread of the models there), then average over the points. Never pool all predictions into one list: that mixes the variation **between points** (which is the signal) with the variation **between models** (which is the variance).
+
+**[Ex]** Three models, three test points:
+
+| test point | model A | model B | model C | mean | variance at this point |
+|---|---|---|---|---|---|
+| $x_1$ | 2 | 3 | 4 | 3 | $\frac{1+0+1}{3}=0.667$ |
+| $x_2$ | 5 | 6 | 7 | 6 | $0.667$ |
+| $x_3$ | 1 | 2 | 3 | 2 | $0.667$ |
+| **average** | | | | | **0.667** |
+
+Pooling all nine numbers instead would give a variance of $3.556=2.889+0.667$: the extra $2.889$ is just the spread of the point means $3,6,2$ (the signal), not disagreement between models.
+
+**[Intuition]** Variance asks "*if I had trained on a different sample, how different would my prediction **here** be?*" It is always a statement about one input at a time.
+
+<details>
+<summary><b>Try it yourself</b>: truth 4; four models predict 3, 5, 6, 2. Bias², variance and (with σ² = 0.5) the expected squared error?</summary>
+
+Mean $4$, so bias² $=0$. Deviations $-1,1,2,-2$, squares $1,1,4,4$, variance $=10/4=2.5$. Expected error $=0+2.5+0.5=3.0$. A model can be unbiased and still bad, because of variance.
+
+</details>
+
 ---
 
-## 6.2 Train error vs test error (why training error lies)
+## 6.2 Training error vs test error
 
-### 6.2.1 [Derivation] The gap, via Stein's lemma
+### 6.2.1 Three datasets, three errors
+
+We fit $\hat f$ on a **training set** of $n$ points, $\{(x_i,y_i)\}_{i=1}^n$. Then:
+
+| Quantity | Formula | Uses data the model has… |
+|---|---|---|
+| training error | $\mathrm{train}_{err}=\frac1n\sum_{i=1}^n\big(\hat f(x_i)-y_i\big)^2$ | **seen** (it was fitted on it) |
+| test error | $\mathrm{test}_{err}=\frac1m\sum_{j=n+1}^{n+m}\big(\hat f(x_j)-y_j\big)^2$ | **never seen** |
+| true (expected) error | $\mathbb E\big[(\hat f(x)-y)^2\big]$ over the whole distribution | (the thing we actually care about) |
+
+The **true error** cannot be computed (we do not have the whole distribution). The two empirical errors are our only windows onto it. The question of §6.2–§6.4 is: *which window is honest?*
+
+### 6.2.2 What happens as the model gets more complex
+
+| Model complexity ↑ | training error | test error |
+|---|---|---|
+| very simple (degree 1 on a curve) | high | high (underfitting, high bias) |
+| just right | low | **lowest** |
+| very complex (degree 25) | **≈ 0** (it can pass through every point) | high (overfitting, high variance) |
+
+Training error **always** falls as complexity grows: a bigger model can do everything a smaller one can and more. Test error falls and then rises again: the U-shape of §6.1.4. So a low training error, on its own, proves nothing about generalisation.
+
+### 6.2.3 Reading the curves (the most common Quiz-2 picture)
+
+<div class="fig" role="img" aria-label="Four training-curve shapes and their diagnosis">
+<svg viewBox="0 0 700 214" width="700" style="font-family:var(--font)" aria-hidden="true">
+<text x="100" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">good fit</text>
+<line x1="30" y1="156" x2="170" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="30" y1="36" x2="30" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="100" y="187" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">epochs</text>
+<polyline points="30,68.3 33.6,78.8 37.2,87.9 40.8,95.6 44.4,102.2 47.9,107.9 51.5,112.8 55.1,117 58.7,120.6 62.3,123.7 65.9,126.3 69.5,128.6 73.1,130.5 76.7,132.2 80.3,133.6 83.8,134.8 87.4,135.9 91,136.8 94.6,137.5 98.2,138.2 101.8,138.7 105.4,139.2 109,139.7 112.6,140 116.2,140.3 119.7,140.6 123.3,140.8 126.9,141 130.5,141.2 134.1,141.3 137.7,141.4 141.3,141.5 144.9,141.6 148.5,141.7 152.1,141.8 155.6,141.8 159.2,141.9 162.8,141.9 166.4,141.9 170,142" fill="none" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<polyline points="30,66.5 33.6,76.3 37.2,84.8 40.8,92.1 44.4,98.3 47.9,103.6 51.5,108.2 55.1,112.1 58.7,115.5 62.3,118.4 65.9,120.8 69.5,122.9 73.1,124.8 76.7,126.3 80.3,127.7 83.8,128.8 87.4,129.8 91,130.6 94.6,131.4 98.2,132 101.8,132.5 105.4,133 109,133.3 112.6,133.7 116.2,134 119.7,134.2 123.3,134.4 126.9,134.6 130.5,134.8 134.1,134.9 137.7,135 141.3,135.1 144.9,135.2 148.5,135.3 152.1,135.3 155.6,135.4 159.2,135.4 162.8,135.5 166.4,135.5 170,135.5" fill="none" style="stroke:var(--red-ink);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:5 3"/>
+<text x="272" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">overfitting</text>
+<line x1="202" y1="156" x2="342" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="202" y1="36" x2="202" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="272" y="187" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">epochs</text>
+<polyline points="202,68.3 205.6,80.2 209.2,90.3 212.8,99 216.4,106.5 219.9,112.9 223.5,118.4 227.1,123.1 230.7,127.1 234.3,130.6 237.9,133.5 241.5,136.1 245.1,138.3 248.7,140.1 252.3,141.7 255.8,143.1 259.4,144.3 263,145.3 266.6,146.2 270.2,146.9 273.8,147.6 277.4,148.1 281,148.6 284.6,149 288.2,149.3 291.7,149.6 295.3,149.9 298.9,150.1 302.5,150.3 306.1,150.4 309.7,150.6 313.3,150.7 316.9,150.8 320.5,150.9 324.1,150.9 327.6,151 331.2,151.1 334.8,151.1 338.4,151.1 342,151.2" fill="none" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<polyline points="202,68.3 205.6,78.6 209.2,86.9 212.8,93.8 216.4,99.3 219.9,103.8 223.5,107.5 227.1,110.5 230.7,113 234.3,115 237.9,116.6 241.5,117.9 245.1,119 248.7,119.8 252.3,120.2 255.8,119.7 259.4,119.1 263,118.4 266.6,117.7 270.2,116.9 273.8,116 277.4,115.1 281,114.2 284.6,113.2 288.2,112.3 291.7,111.3 295.3,110.3 298.9,109.3 302.5,108.2 306.1,107.2 309.7,106.2 313.3,105.1 316.9,104.1 320.5,103 324.1,102 327.6,100.9 331.2,99.9 334.8,98.8 338.4,97.7 342,96.7" fill="none" style="stroke:var(--yellow-ink);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:5 3"/>
+<text x="444" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">underfitting</text>
+<line x1="374" y1="156" x2="514" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="374" y1="36" x2="374" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="444" y="187" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">epochs</text>
+<polyline points="374,68.3 377.6,74 381.2,78.6 384.8,82.3 388.4,85.4 391.9,87.8 395.5,89.9 399.1,91.5 402.7,92.9 406.3,94 409.9,94.9 413.5,95.6 417.1,96.2 420.7,96.7 424.3,97 427.8,97.4 431.4,97.6 435,97.8 438.6,98 442.2,98.2 445.8,98.3 449.4,98.4 453,98.4 456.6,98.5 460.2,98.5 463.7,98.6 467.3,98.6 470.9,98.6 474.5,98.7 478.1,98.7 481.7,98.7 485.3,98.7 488.9,98.7 492.5,98.7 496.1,98.7 499.6,98.7 503.2,98.8 506.8,98.8 510.4,98.8 514,98.8" fill="none" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<polyline points="374,66.5 377.6,71.6 381.2,75.8 384.8,79.2 388.4,82 391.9,84.2 395.5,86.1 399.1,87.6 402.7,88.8 406.3,89.8 409.9,90.6 413.5,91.3 417.1,91.8 420.7,92.2 424.3,92.6 427.8,92.9 431.4,93.1 435,93.3 438.6,93.5 442.2,93.6 445.8,93.7 449.4,93.8 453,93.9 456.6,93.9 460.2,94 463.7,94 467.3,94 470.9,94 474.5,94.1 478.1,94.1 481.7,94.1 485.3,94.1 488.9,94.1 492.5,94.1 496.1,94.1 499.6,94.1 503.2,94.1 506.8,94.1 510.4,94.1 514,94.1" fill="none" style="stroke:var(--red-ink);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:5 3"/>
+<text x="616" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">η too high</text>
+<line x1="546" y1="156" x2="686" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="546" y1="36" x2="546" y2="156" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="616" y="187" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">epochs</text>
+<polyline points="546,100.6 549.6,95.6 553.2,91 556.8,87.5 560.4,85.9 563.9,86.5 567.5,89.2 571.1,93.6 574.7,98.7 578.3,103.4 581.9,106.5 585.5,107.2 589.1,104.9 592.7,99.6 596.3,92.2 599.8,83.6 603.4,75.4 607,69.1 610.6,65.8 614.2,66.2 617.8,70.4 621.4,77.4 625,86 628.6,94.5 632.2,100.9 635.7,103.8 639.3,102.3 642.9,96.3 646.5,86.5 650.1,74.6 653.7,62.6 657.3,52.6 660.9,46.4 664.5,45.4 668.1,49.7 671.6,58.6 675.2,70.3 678.8,82.7 682.4,93.1 686,99.4" fill="none" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linejoin:round"/>
+<line x1="260" y1="200" x2="282" y2="200" style="stroke:var(--blue-ink);stroke-width:2.2;stroke-linecap:round"/>
+<text x="287" y="204" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:600">training loss</text>
+<line x1="390" y1="200" x2="412" y2="200" style="stroke:var(--yellow-ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 3"/>
+<text x="417" y="204" text-anchor="start" style="fill:var(--fg-2);font-size:11px;font-weight:600">validation loss</text>
+</svg>
+<p class="fig-cap">Read the gap and the level. Good fit: both curves low and close. Overfitting: training loss keeps falling while validation turns up (high variance). Underfitting: both plateau high (high bias). Learning rate too high: the loss jumps around or grows.</p>
+</div>
+
+| What you see | Diagnosis | Cure (this week and Week 7) |
+|---|---|---|
+| train ↓, validation ≈ train, both low | good fit | nothing; maybe stop early |
+| train ↓↓ (near 0), validation turns **up** | overfitting = low bias, **high variance** | more data, augmentation, L2, dropout, early stopping, ensembles |
+| both plateau **high**, close together | underfitting = **high bias** | more capacity (wider/deeper net *with* non-linearities), polynomial features, train longer |
+| loss jumps around or **increases** with epochs | learning rate too high | lower η, schedule (Week 5) |
+
+**[Exam] "99 % training accuracy, 50 % test accuracy. What helps?"** That is overfitting. Regularise: augmentation, dropout, L2, early stopping, more data. Adding layers or polynomial features makes it worse.
+
+**[Exam] "A model with high training *and* test error. What increases its capacity?"** A two-layer network **with** ReLU (or any non-linearity), or polynomial features. Not: L2/L1 (they *reduce* capacity), not stacking linear layers without activations (still a linear model, Week 3 §3.1.5).
+
+### 6.2.4 [Exam] Reading a table of models
+
+A typical question gives training and test errors of several models:
+
+| Model | train error | test error | Reading |
+|---|---|---|---|
+| A | 0.30 | 0.32 | both high, small gap ⇒ underfits (high bias) |
+| B | 0.02 | 0.25 | lowest train, large gap ⇒ **overfits** (high variance) |
+| C | 0.08 | 0.10 | low and close ⇒ **best generalisation** |
+
+- "The model with the lowest training error generalises best" ✗ (B).
+- "B overfits" ✓; "C is the best choice" ✓.
+- "A's high training error alone proves underfitting" ✗ (you must also compare it with the test error and with what the task allows).
+
+### 6.2.5 Validation set: tuning without cheating
+
+Hyper-parameters ($\lambda$, dropout rate, depth, epochs) must be chosen with data **other than the test set**, otherwise the test error stops being an honest estimate (we would be fitting to it). Split the data three ways:
+
+```mermaid
+flowchart LR
+  D(("All labelled<br/>data")):::base --> TR(("Training set<br/>fit weights")):::core
+  D --> VA(("Validation set<br/>choose λ, epochs,<br/>architecture")):::q
+  D --> TE(("Test set<br/>report once")):::good
+  classDef base fill:#F7F7F9,stroke:#464646,stroke-width:3px,color:#1F1F1F,font-weight:bold
+  classDef core fill:#E6ECF5,stroke:#1F3A60,stroke-width:3px,color:#1F3A60,font-weight:bold
+  classDef good fill:#E3F1EE,stroke:#14645A,stroke-width:3px,color:#14645A,font-weight:bold
+  classDef q fill:#EEE8F5,stroke:#5A3C82,stroke-width:3px,color:#5A3C82,font-weight:bold
+```
+
+**[Exam] "Choose λ from cross-validation results."** Pick the λ with the **lowest validation loss**. The lowest *training* loss is always at λ = 0 (no penalty), which says nothing about generalisation.
+
+| λ | train loss | validation loss |
+|---|---|---|
+| 0 | **0.05** | 0.40 |
+| 0.01 | 0.09 | 0.22 |
+| 0.1 | 0.15 | **0.18** ← choose |
+| 1 | 0.35 | 0.37 |
+
+<details>
+<summary><b>Try it yourself</b>: why does the training loss in the λ table only go up as λ grows?</summary>
+
+The regularised optimum trades data fit for small weights. With λ = 0 the optimiser minimises the data loss alone, so any λ > 0 can only give a data loss that is equal or larger. (The *penalised* objective $\mathcal L+\lambda\Omega$ is also always $\ge\mathcal L$.)
+
+</details>
+
+---
+
+## 6.3 Estimate error from test data
+
+### 6.3.1 [Derivation] Splitting the expected error of one point
+
+Use the setup of §6.1: $y=f(x)+\varepsilon$, $\mathbb E[\varepsilon]=0$, $\mathrm{Var}(\varepsilon)=\sigma^2$, and write $\hat f=\hat f(x)$, $f=f(x)$. For any point,
+$$(\hat f-y)^2=(\hat f-f-\varepsilon)^2=(\hat f-f)^2+\varepsilon^2-2\varepsilon(\hat f-f).$$
+Take expectations:
+$$\boxed{\mathbb E\big[(\hat f-y)^2\big]=\underbrace{\mathbb E\big[(\hat f-f)^2\big]}_{\text{true error (what we want)}}+\sigma^2-2\,\underbrace{\mathbb E\big[\varepsilon(\hat f-f)\big]}_{\text{covariance term}}}$$
+The left side is what we can **measure** (average squared error on some data). The right side has what we want, a constant $\sigma^2$, and one troublesome term. Everything depends on whether that covariance term is zero.
+
+### 6.3.2 On test points the covariance term vanishes
+
+A test point $(x_j,y_j)$ was **not** used to fit $\hat f$. So its noise $\varepsilon_j$ is independent of $\hat f(x_j)-f(x_j)$, and
+$$\mathbb E\big[\varepsilon_j(\hat f_j-f_j)\big]=\mathbb E[\varepsilon_j]\cdot\mathbb E[\hat f_j-f_j]=0\cdot(\ldots)=0.$$
+Therefore, by the law of large numbers,
+$$\underbrace{\frac1m\sum_{j=1}^m(\hat f_j-y_j)^2}_{\text{empirical test error}}\ \approx\ \mathbb E\big[(\hat f-f)^2\big]+\sigma^2\qquad(m\text{ large}).$$
+**The empirical test error is an unbiased estimate of the true error, up to the irreducible constant $\sigma^2$.** That is the whole justification for holding out a test set.
+
+<div class="fig" role="img" aria-label="Test-set estimates of the true error converge as the test set grows">
+<svg viewBox="0 0 640 286" width="640" style="font-family:var(--font)" aria-hidden="true">
+<text x="320" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">estimated error vs number of test points m (log scale)</text>
+<line x1="70" y1="236" x2="570" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="178.9" x2="570" y2="178.9" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="121.7" x2="570" y2="121.7" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="64.6" x2="570" y2="64.6" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="207" y1="36" x2="207" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="344" y1="36" x2="344" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="481" y1="36" x2="481" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="236" x2="570" y2="236" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="236" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="70" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">2</text>
+<text x="207" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">8</text>
+<text x="344" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">32</text>
+<text x="481" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">128</text>
+<text x="63" y="240" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="63" y="182.9" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.2</text>
+<text x="63" y="125.7" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.4</text>
+<text x="63" y="68.6" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.6</text>
+<text x="320" y="267" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">test points m</text>
+<polygon points="70,51.2 160.5,36 229,44.4 297.5,83.5 366,99.6 434.5,108.4 503,118.6 571.5,127.3 571.5,158.6 503,166.6 434.5,172 366,185.8 297.5,195.7 229,204.6 160.5,216.4 70,229.3" fill="var(--blue)" opacity="0.55" style="stroke:var(--blue-ink);stroke-width:0.8;stroke-linejoin:round"/>
+<polyline points="70,146 160.5,152 229,145.1 297.5,144.7 366,147 434.5,142.9 503,143.7 571.5,143.9" fill="none" style="stroke:var(--blue-ink);stroke-width:2.6;stroke-linejoin:round"/>
+<circle cx="70" cy="146" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="160.5" cy="152" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="229" cy="145.1" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="297.5" cy="144.7" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="366" cy="147" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="434.5" cy="142.9" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="503" cy="143.7" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="571.5" cy="143.9" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<line x1="70" y1="144.3" x2="570" y2="144.3" style="stroke:var(--green-ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 4"/>
+<line x1="70" y1="226.8" x2="570" y2="226.8" style="stroke:var(--red-ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 4"/>
+<text x="566" y="138.3" text-anchor="end" style="fill:var(--green-ink);font-size:11px;font-weight:700">true error 0.321</text>
+<text x="566" y="220.8" text-anchor="end" style="fill:var(--red-ink);font-size:11px;font-weight:700">training error 0.032 (optimistic)</text>
+</svg>
+<p class="fig-cap">A degree-6 polynomial fitted on 15 noisy points (σ = 0.3). Its training error is 0.032, far below its true error 0.321. Estimates from m fresh test points (400 repeats per m) are centred on the true error: the shaded band (10th–90th percentile) shrinks like 1/√m. Fresh data is an unbiased judge; the training data is not.</p>
+</div>
+
+### 6.3.3 How many test points? (the size of the window)
+
+Each test point contributes one independent squared error $e_j=(\hat f_j-y_j)^2$. The average of $m$ independent values has standard deviation $\mathrm{sd}(e)/\sqrt m$. So:
+
+| test points $m$ | relative noise of the estimate |
+|---|---|
+| 25 | $1/5=20\%$ of $\mathrm{sd}(e)$ |
+| 100 | 10 % |
+| 10,000 | 1 % |
+
+Quadrupling the test set halves the uncertainty. The estimate is honest for any $m$, but precise only for large $m$.
+
+**[Ex]** A test set of $m=4$ points gives squared errors $0.2,\ 0.5,\ 0.1,\ 0.4$, and $\sigma^2=0.1$ is known. Empirical test error $=1.2/4=0.3$, so the estimate of $\mathbb E[(\hat f-f)^2]$ is $0.3-0.1=0.2$. With only four points this estimate is rough; with 400 points it would be trustworthy.
+
+### 6.3.4 Why the same trick fails on training points
+
+For a **training** point, $\hat f$ was fitted **using** $y_i=f_i+\varepsilon_i$. If $\varepsilon_i$ happens to be large and positive, a flexible model bends upwards to follow it, so $\hat f_i-f_i$ is also positive: the two are **positively correlated**, the covariance term is **positive**, and
+$$\text{training error}=\text{true error}+\sigma^2-2(\text{positive})\ \Longrightarrow\ \text{training error is too optimistic}.$$
+How optimistic? That is the subject of §6.4.
+
+> [!TIP]
+> **One sentence to remember.** *A test point's noise is a stranger to the model; a training point's noise is an old friend the model has learned to agree with.*
+
+<details>
+<summary><b>Try it yourself</b>: a model memorises the training set (f̂(xᵢ) = yᵢ exactly). What is its training error, and what does the covariance term equal?</summary>
+
+Training error $=0$. Then $0=\mathbb E[(\hat f-f)^2]+\sigma^2-2\,\mathbb E[\varepsilon(\hat f-f)]$, and since $\hat f_i-f_i=\varepsilon_i$, the covariance term is $\mathbb E[\varepsilon^2]=\sigma^2$ and the true error part is $\sigma^2$ too: $0=\sigma^2+\sigma^2-2\sigma^2$ ✓. The training error says 0; the truth is $2\sigma^2$ on fresh data.
+
+</details>
+
+---
+
+## 6.4 True error vs model complexity
+
+### 6.4.1 [Derivation] The gap, via Stein's lemma
 
 Write $\hat f_i=\hat f(x_i)$, $f_i=f(x_i)$, $y_i=f_i+\varepsilon_i$. For any point,
 $$\mathbb E[(\hat f_i-y_i)^2]=\mathbb E[(\hat f_i-f_i)^2]+\sigma^2-2\,\mathbb E[\varepsilon_i(\hat f_i-f_i)].$$
@@ -226,11 +518,126 @@ $$\boxed{\text{true error}=\text{training error}+\frac{2\sigma^2}{m}\sum_{i=1}^m
 
 **[Ex]** For ordinary least squares with $p$ parameters, $\sum_i\partial\hat f(x_i)/\partial y_i=p$ (the trace of the "hat" matrix). With $\sigma^2=1$, $m=100$, $p=10$: gap $=2\cdot1\cdot10/100=0.2$. Double the parameters, double the gap.
 
+### 6.4.2 Reading the formula: the gap *is* model complexity
+
+$$\text{true error}=\text{empirical train error}+\text{small constant}+\underbrace{\frac{2\sigma^2}{n}\sum_{i=1}^n\frac{\partial\hat f(x_i)}{\partial y_i}}_{\Omega(\text{model complexity})}$$
+
+The sum $\sum_i\partial\hat f(x_i)/\partial y_i$ measures **how much the model's predictions follow its own training labels**. That is a precise meaning of "complexity":
+
+| Model | $\partial\hat f(x_i)/\partial y_i$ | $\sum_i$ | gap $\frac{2\sigma^2}{n}\sum$ |
+|---|---|---|---|
+| constant predictor $\hat f=\bar y$ (the mean label) | $1/n$ | 1 | $2\sigma^2/n$ (tiny) |
+| least squares with $p$ parameters | (diagonal of the hat matrix) | $p$ | $2\sigma^2p/n$ |
+| memoriser / 1-nearest-neighbour | 1 | $n$ | $2\sigma^2$ (huge) |
+
+<div class="fig" role="img" aria-label="Training error, true error and the complexity gap against the number of parameters">
+<svg viewBox="0 0 640 290" width="640" style="font-family:var(--font)" aria-hidden="true">
+<text x="320" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">expected errors vs model complexity</text>
+<line x1="70" y1="236" x2="570" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="173.5" x2="570" y2="173.5" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="111" x2="570" y2="111" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="48.5" x2="570" y2="48.5" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="175.3" y1="36" x2="175.3" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="306.8" y1="36" x2="306.8" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="438.4" y1="36" x2="438.4" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="570" y1="36" x2="570" y2="236" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="236" x2="570" y2="236" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="236" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="70" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<text x="175.3" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">5</text>
+<text x="306.8" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">10</text>
+<text x="438.4" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">15</text>
+<text x="570" y="251" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">20</text>
+<text x="63" y="240" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="63" y="177.5" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<text x="63" y="115" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">2</text>
+<text x="63" y="52.5" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">3</text>
+<text x="320" y="267" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">number of parameters p</text>
+<polyline points="70,66.4 96.3,95.8 122.6,115.8 148.9,129.2 175.3,137.9 201.6,143.4 227.9,146.6 254.2,148.2 280.5,148.7 306.8,148.4 333.2,147.6 359.5,146.4 385.8,145 412.1,143.3 438.4,141.5 464.7,139.7 491.1,137.7 517.4,135.8 543.7,133.7 570,131.7" fill="none" style="stroke:var(--red-ink);stroke-width:2.6;stroke-linejoin:round"/>
+<circle cx="70" cy="66.4" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="96.3" cy="95.8" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="122.6" cy="115.8" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="148.9" cy="129.2" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="175.3" cy="137.9" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="201.6" cy="143.4" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="227.9" cy="146.6" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="254.2" cy="148.2" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="280.5" cy="148.7" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="306.8" cy="148.4" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="333.2" cy="147.6" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="359.5" cy="146.4" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="385.8" cy="145" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="412.1" cy="143.3" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="438.4" cy="141.5" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="464.7" cy="139.7" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="491.1" cy="137.7" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="517.4" cy="135.8" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="543.7" cy="133.7" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<circle cx="570" cy="131.7" r="3.2" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<polyline points="70,70.6 96.3,104.2 122.6,128.3 148.9,145.8 175.3,158.7 201.6,168.4 227.9,175.7 254.2,181.5 280.5,186.2 306.8,190.1 333.2,193.5 359.5,196.4 385.8,199.1 412.1,201.6 438.4,204 464.7,206.3 491.1,208.6 517.4,210.8 543.7,212.9 570,215" fill="none" style="stroke:var(--blue-ink);stroke-width:2.6;stroke-linejoin:round"/>
+<circle cx="70" cy="70.6" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="96.3" cy="104.2" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="122.6" cy="128.3" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="148.9" cy="145.8" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="175.3" cy="158.7" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="201.6" cy="168.4" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="227.9" cy="175.7" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="254.2" cy="181.5" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="280.5" cy="186.2" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="306.8" cy="190.1" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="333.2" cy="193.5" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="359.5" cy="196.4" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="385.8" cy="199.1" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="412.1" cy="201.6" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="438.4" cy="204" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="464.7" cy="206.3" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="491.1" cy="208.6" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="517.4" cy="210.8" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="543.7" cy="212.9" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<circle cx="570" cy="215" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<polyline points="70,231.8 96.3,227.7 122.6,223.5 148.9,219.3 175.3,215.2 201.6,211 227.9,206.8 254.2,202.7 280.5,198.5 306.8,194.3 333.2,190.2 359.5,186 385.8,181.8 412.1,177.7 438.4,173.5 464.7,169.3 491.1,165.2 517.4,161 543.7,156.8 570,152.7" fill="none" style="stroke:var(--yellow-ink);stroke-width:2;stroke-linejoin:round;stroke-dasharray:5 4"/>
+<polyline points="70,131 96.3,162.5 122.6,184.6 148.9,200 175.3,210.8 201.6,218.4 227.9,223.6 254.2,227.4 280.5,229.9 306.8,231.8 333.2,233 359.5,233.9 385.8,234.5 412.1,235 438.4,235.3 464.7,235.5 491.1,235.7 517.4,235.8 543.7,235.8 570,235.9" fill="none" style="stroke:var(--fg-2);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:2 3"/>
+<line x1="280.5" y1="236" x2="280.5" y2="36" style="stroke:var(--green-ink);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:4 3"/>
+<text x="286.5" y="44.5" text-anchor="start" style="fill:var(--green-ink);font-size:11px;font-weight:700">best p = 9</text>
+<text x="566" y="123.7" text-anchor="end" style="fill:var(--red-ink);font-size:11px;font-weight:700">true error</text>
+<text x="566" y="231" text-anchor="end" style="fill:var(--blue-ink);font-size:11px;font-weight:700">training error</text>
+<text x="566" y="144.7" text-anchor="end" style="fill:var(--yellow-ink);font-size:11px;font-weight:700">gap 2σ²p/n</text>
+<text x="154.9" y="194" text-anchor="start" style="fill:var(--fg-2);font-size:11px;font-weight:600">bias²</text>
+</svg>
+<p class="fig-cap">Least squares with p parameters, n = 30 points, σ² = 1 (bias² falling as 2.4·0.7ᵖ). Expected training error is bias² + σ²(1 − p/n) and keeps falling; expected true error is bias² + σ²(1 + p/n). The gap between them is exactly 2σ²p/n, the Stein term: it grows with model complexity. The best model (p = 9) sits at the bottom of the true-error U.</p>
+</div>
+
+### 6.4.3 The conclusion that motivates all of regularisation
+
+Since we can only minimise what we can compute, and the training error hides a complexity penalty, we should minimise **both together**:
+
+$$\boxed{\min_\theta\ \underbrace{\mathcal L_{\text{train}}(\theta)}_{\text{fit the data}}+\underbrace{\Omega(\theta)}_{\text{stay simple}}}$$
+
+Every remaining section of this week is a different choice of $\Omega$, or a procedure that acts like one:
+
+| Section | How it limits complexity |
+|---|---|
+| §6.5 L2 / L1 | explicit penalty $\frac\alpha2\lVert w\rVert^2$ or $\lambda\lVert w\rVert_1$ |
+| §6.6 augmentation, sharing | more effective data; fewer free parameters |
+| §6.7–§6.8 noise | implicit penalty (input noise = L2 for linear models); bounded targets |
+| §6.9 early stopping | limits how far the weights travel (≈ L2) |
+| §6.10–§6.11 ensembles, dropout | average away the variance |
+
+**[Ex]** $\sigma^2=0.25$, $n=200$ points, least squares with $p=40$ parameters, training error $0.18$. Estimated true error ≈ $0.18+\frac{2\times0.25\times40}{200}=0.18+0.10=0.28$. Cutting the model to $p=10$ shrinks the penalty to $0.025$; it is worth it if the training error rises by less than $0.075$.
+
+<details>
+<summary><b>Try it yourself</b>: why is the constant predictor's derivative ∂f̂(xᵢ)/∂yᵢ equal to 1/n?</summary>
+
+$\hat f(x)=\bar y=\frac1n\sum_k y_k$ for every $x$, so nudging one label $y_i$ by $\delta$ moves every prediction, including $\hat f(x_i)$, by $\delta/n$.
+
+</details>
+
 ---
 
-## 6.3 L2 regularization
+## 6.5 L2 regularization
 
-### 6.3.1 Objective and update
+### 6.5.1 Objective and update
 
 $$\tilde{\mathcal L}(\mathbf w)=\mathcal L(\mathbf w)+\frac\alpha2\lVert\mathbf w\rVert^2,\qquad \nabla\tilde{\mathcal L}=\nabla\mathcal L+\alpha\mathbf w,$$
 $$\mathbf w_{t+1}=\mathbf w_t-\eta\nabla\mathcal L(\mathbf w_t)-\eta\alpha\mathbf w_t=\underbrace{(1-\eta\alpha)}_{\text{decay}}\mathbf w_t-\eta\nabla\mathcal L(\mathbf w_t).$$
@@ -244,7 +651,7 @@ Every step first **shrinks** the weights by a constant factor, then takes the us
 | 2 | $w_{t+1}=3-0.05\times4.3$ | **2.785** |
 | 3 | check with the decay form: $(1-0.005)\times3-0.05\times4$ | $2.985-0.2=2.785$ ✓ |
 
-### 6.3.2 [Derivation] Where L2 moves the optimum
+### 6.5.2 [Derivation] Where L2 moves the optimum
 
 Let $\mathbf w^*$ minimise the unregularized loss. Near it, a second-order Taylor expansion (gradient is 0 at a minimum) gives
 $$\mathcal L(\mathbf w)\approx\mathcal L(\mathbf w^*)+\tfrac12(\mathbf w-\mathbf w^*)^\top H(\mathbf w-\mathbf w^*),\qquad \nabla\mathcal L(\mathbf w)\approx H(\mathbf w-\mathbf w^*).$$
@@ -338,28 +745,240 @@ $\nabla\tilde{\mathcal L}=-1+0.5\times2=0$, so $w$ stays at 2: the loss gradient
 
 </details>
 
+### 6.5.3 [Exam] L2 on a symmetric quadratic
+
+**[Ex] Quiz 2.** $\mathcal L_D(\mathbf w)=(w_1-1)^2+(w_2-1)^2$, regularised $\tilde{\mathcal L}=\mathcal L_D+\frac\lambda2\lVert\mathbf w\rVert^2$.
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | unregularised minimiser: $\nabla\mathcal L_D=0$ | $\mathbf w_D^*=(1,1)$ |
+| 2 | regularised: $2(w_i-1)+\lambda w_i=0$ | $w_i^*=\frac{2}{2+\lambda}$ |
+| 3 | want $\mathbf w^*=(0.5,0.5)$: $\frac2{2+\lambda}=0.5$ | $\lambda=$ **2** |
+| 4 | norms: $\lVert\mathbf w^*\rVert=\frac{2\sqrt2}{2+\lambda}$ vs $\lVert\mathbf w_D^*\rVert=\sqrt2$ | smaller for every $\lambda>0$ |
+| 5 | "is there a $\lambda>0$ with $\lVert\mathbf w^*\rVert>\lVert\mathbf w^*_D\rVert$?" | **No**: L2 only shrinks |
+
+This is §6.5.2's factor $\frac{\lambda_i}{\lambda_i+\alpha}$ with Hessian eigenvalues $\lambda_i=2$ and $\alpha=\lambda$. When the Hessian is $cI$ the rule becomes $\mathbf w^*=\frac{c}{c+\alpha}\mathbf w_D^*$; with the loss written as $\frac12\lVert\mathbf w-\mathbf w_D^*\rVert^2$ (so $c=1$) it is the guide's $\mathbf w_D^*/(1+\lambda)$.
+
+### 6.5.4 L1 regularisation, and why it gives zeros
+
+$$\tilde{\mathcal L}=\mathcal L(\mathbf w)+\lambda\lVert\mathbf w\rVert_1=\mathcal L(\mathbf w)+\lambda\sum_i|w_i|,\qquad \nabla\tilde{\mathcal L}=\nabla\mathcal L+\lambda\,\mathrm{sign}(\mathbf w).$$
+
+**[Derivation] One coordinate.** Take $\mathcal L=\frac12(w-a)^2$. With L2 ($\frac\alpha2w^2$): $w^*=\frac{a}{1+\alpha}$, never exactly 0 unless $a=0$. With L1 ($\lambda|w|$), set the (sub)gradient to zero: for $w>0$, $w-a+\lambda=0\Rightarrow w=a-\lambda$, valid only if $a>\lambda$; similarly for $w<0$. Otherwise the best choice is $w=0$:
+$$w^*=\mathrm{sign}(a)\,\max(|a|-\lambda,\ 0)\qquad\text{(soft thresholding).}$$
+
+| $a$ (unregularised optimum) | L2, $\alpha=1$: $a/2$ | L1, $\lambda=1$: $\mathrm{sign}(a)\max(|a|-1,0)$ |
+|---|---|---|
+| 3 | 1.5 | 2 |
+| 0.8 | 0.4 | **0** |
+| −0.5 | −0.25 | **0** |
+
+L2 shrinks everything **proportionally**; L1 subtracts a **constant** and clips small weights to **exactly zero**.
+
+<div class="fig" role="img" aria-label="Geometry of L2 and L1 regularisation">
+<svg viewBox="0 0 700 270" width="700" style="font-family:var(--font)" aria-hidden="true">
+<text x="180" y="26" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">L2: ‖w‖² ≤ t (circle)</text>
+<line x1="40" y1="150" x2="320" y2="150" style="stroke:var(--line-strong);stroke-width:1.2;stroke-linecap:round"/>
+<line x1="180" y1="40" x2="180" y2="250" style="stroke:var(--line-strong);stroke-width:1.2;stroke-linecap:round"/>
+<text x="316" y="166" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">w₁</text>
+<text x="190" y="50" text-anchor="start" style="fill:var(--muted);font-size:11px;font-weight:400">w₂</text>
+<circle cx="180" cy="150" r="50" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.8" opacity="0.9"/>
+<ellipse cx="260.0" cy="55.0" rx="27.8" ry="15.6" transform="rotate(-30 260.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:0.9"/>
+<ellipse cx="260.0" cy="55.0" rx="55.7" ry="31.2" transform="rotate(-30 260.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:0.75"/>
+<ellipse cx="260.0" cy="55.0" rx="79.5" ry="44.5" transform="rotate(-30 260.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:1.0"/>
+<circle cx="260" cy="55" r="4.5" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<text x="268" y="47" text-anchor="start" style="fill:var(--blue-ink);font-size:11.5px;font-weight:700">w*</text>
+<circle cx="202.8" cy="105.5" r="5" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<text x="212.8" y="127.5" text-anchor="start" style="fill:var(--red-ink);font-size:11px;font-weight:700">w̃: both ≠ 0</text>
+<text x="520" y="26" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">L1: |w₁| + |w₂| ≤ t (diamond)</text>
+<line x1="380" y1="150" x2="660" y2="150" style="stroke:var(--line-strong);stroke-width:1.2;stroke-linecap:round"/>
+<line x1="520" y1="40" x2="520" y2="250" style="stroke:var(--line-strong);stroke-width:1.2;stroke-linecap:round"/>
+<text x="656" y="166" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">w₁</text>
+<text x="530" y="50" text-anchor="start" style="fill:var(--muted);font-size:11px;font-weight:400">w₂</text>
+<polygon points="570,150 520,100 470,150 520,200" fill="var(--green)" opacity="0.9" style="stroke:var(--green-ink);stroke-width:1.8;stroke-linejoin:round"/>
+<ellipse cx="600.0" cy="55.0" rx="31.7" ry="17.7" transform="rotate(-30 600.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:0.9"/>
+<ellipse cx="600.0" cy="55.0" rx="63.3" ry="35.5" transform="rotate(-30 600.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:0.75"/>
+<ellipse cx="600.0" cy="55.0" rx="90.5" ry="50.7" transform="rotate(-30 600.0 55.0)" style="fill:none;stroke:var(--blue-ink);stroke-width:1.4;opacity:1.0"/>
+<circle cx="600" cy="55" r="4.5" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
+<text x="608" y="47" text-anchor="start" style="fill:var(--blue-ink);font-size:11.5px;font-weight:700">w*</text>
+<circle cx="526.2" cy="106.2" r="5" style="fill:var(--red-ink);stroke:var(--red-ink);stroke-width:1"/>
+<text x="516.2" y="98.2" text-anchor="end" style="fill:var(--red-ink);font-size:11px;font-weight:700">w̃ on a corner: w₁ = 0</text>
+</svg>
+<p class="fig-cap">The ellipses are contours of the data loss around its minimiser w* (dot). The regularised optimum is where the smallest contour touches the constraint region. Left: the L2 ball is round, so the contact point has both weights shrunk but non-zero. Right: the L1 diamond has corners on the axes, and contours usually touch a corner first, setting w₁ exactly to 0: sparsity.</p>
+</div>
+
+| | L2 (weight decay) | L1 |
+|---|---|---|
+| penalty | $\frac\alpha2\sum w_i^2$ | $\lambda\sum|w_i|$ |
+| gradient of penalty | $\alpha w$ (shrinks big weights hardest) | $\lambda\,\mathrm{sign}(w)$ (same push on every weight) |
+| typical result | many small, non-zero weights | **sparse** weights, automatic feature selection |
+| risk | — | too large λ removes useful features ⇒ underfits |
+
+**[Exam] Quiz 2 observations.** "L1 drives some weights to exactly zero, which can cause underfitting if too many useful features are removed" ✓. "L2 drives weights exactly to zero" ✗ (it only shrinks them). "Adding Σw² to the loss" is **L2**; "Σ|w|" is **L1**. "The regularised loss is never smaller than the plain loss at the same weights" ✓ (the penalty is ≥ 0).
+
+> [!WARNING]
+> **Regularising an underfitting model makes it worse.** L1 and L2 reduce effective capacity. If both training and test errors are high, the cure is capacity, not a penalty.
+
+<details>
+<summary><b>Try it yourself</b>: w = 0.3, ∂L/∂w = 0.2, η = 0.5, L1 with λ = 0.1. One gradient step?</summary>
+
+$\nabla=0.2+0.1\cdot\mathrm{sign}(0.3)=0.3$, so $w\leftarrow0.3-0.5\times0.3=0.15$. With L2 at $\alpha=0.1$ it would be $0.3-0.5(0.2+0.03)=0.185$.
+
+</details>
+
 ---
 
-## 6.4 Dataset augmentation
+## 6.6 Dataset augmentation and parameter sharing
+
+### 6.6.1 Dataset augmentation
 
 Create new training examples by applying transformations that **do not change the label**: rotations, shifts, crops, flips, scaling, colour/brightness changes, small noise. More (realistic) data ⇒ lower variance (§6.1.3).
 
 **[!]** The transform must preserve the label. Flipping a "6" vertically makes a "9"; rotating a "b" can make a "q". Choose transforms that respect the task.
 
----
-
-## 6.5 Parameter sharing and tying
+### 6.6.2 Parameter sharing and tying
 
 - **Sharing:** the same weights are used at many places. CNNs (Week 8) use one small filter across the whole image, so a layer needs hundreds of parameters instead of millions.
-- **Tying:** two parts of a network are forced to have related weights, e.g. autoencoder decoder $W^*=W^\top$ (Week 5).
+- **Tying:** two parts of a network are forced to have related weights, e.g. autoencoder decoder $W^*=W^\top$ (Week 9).
 
 Both reduce the number of **free** parameters, which reduces variance.
 
+### 6.6.3 Augmentation, in pictures and in rules
+
+<div class="fig" role="img" aria-label="Label-preserving and label-breaking augmentations of a handwritten 6">
+<svg viewBox="0 0 700 176" width="700" style="font-family:var(--font)" aria-hidden="true">
+<rect x="37" y="27" width="84" height="97" rx="4" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1"/>
+<rect x="53" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="66" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="79" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="40" y="43" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="40" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="40" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="53" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="66" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="79" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="40" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="92" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="40" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="92" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="53" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="66" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="79" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<text x="79" y="141" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:600">original: 6</text>
+<rect x="172" y="27" width="84" height="97" rx="4" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1"/>
+<rect x="201" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="214" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="227" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="188" y="43" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="188" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="188" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="201" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="214" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="227" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="188" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="240" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="188" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="240" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="201" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="214" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="227" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<text x="214" y="141" text-anchor="middle" style="fill:var(--green-ink);font-size:11px;font-weight:600">shift right → 6 ✓</text>
+<rect x="307" y="27" width="84" height="97" rx="4" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1"/>
+<rect x="323" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="336" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="349" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="375" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="310" y="43" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="310" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="349" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="310" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="323" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="336" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="349" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="310" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="362" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="310" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="336" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="362" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="323" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="336" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="349" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="375" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<text x="349" y="141" text-anchor="middle" style="fill:var(--green-ink);font-size:11px;font-weight:600">pixel noise → 6 ✓</text>
+<rect x="442" y="27" width="84" height="97" rx="4" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1"/>
+<rect x="458" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="471" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="484" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="497" y="30" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="445" y="43" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="43" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="445" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="56" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="445" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="471" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="484" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="497" y="69" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="445" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="497" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="510" y="82" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="445" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="497" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="510" y="95" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="458" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="471" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="484" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<rect x="497" y="108" width="12" height="12" rx="1.5" style="fill:var(--blue-ink)"/>
+<text x="484" y="141" text-anchor="middle" style="fill:var(--green-ink);font-size:11px;font-weight:600">thicker stroke → 6 ✓</text>
+<rect x="577" y="27" width="84" height="97" rx="4" style="fill:var(--surface);stroke:var(--red-ink);stroke-width:1.4"/>
+<rect x="606" y="30" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="619" y="30" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="632" y="30" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="593" y="43" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="645" y="43" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="593" y="56" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="645" y="56" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="606" y="69" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="619" y="69" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="632" y="69" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="645" y="69" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="645" y="82" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="645" y="95" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="606" y="108" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="619" y="108" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<rect x="632" y="108" width="12" height="12" rx="1.5" style="fill:var(--red-ink)"/>
+<text x="619" y="141" text-anchor="middle" style="fill:var(--red-ink);font-size:11px;font-weight:600">rotate 180° → 9 ✗</text>
+</svg>
+<p class="fig-cap">Augmentation multiplies the data with transforms that keep the label: shift, small noise, thicker strokes (and small rotations, crops, brightness changes). A 180° rotation turns the 6 into a 9, so for digit recognition it creates wrongly labelled data.</p>
+</div>
+
+| Task | Label-preserving transforms | Dangerous transforms |
+|---|---|---|
+| digit / character recognition | small shifts, small rotations (±15°), thickness, elastic distortions, noise | 180° rotation (6↔9), horizontal flip (b↔d) |
+| natural-image classification | horizontal flips, crops, scaling, colour jitter, brightness | vertical flip for scenes (sky below ground) |
+| speech | added background noise, small speed or pitch changes | large pitch shift (changes the speaker) |
+| text | synonym replacement, back-translation | random word swaps that change the meaning |
+
+**Why it regularises.** More (realistic) training examples reduce variance (§6.1); and the network is told explicitly that the transformed input has the same label, i.e. it learns the **invariance** instead of memorising pixel positions.
+
+### 6.6.4 [Exam] Counting what sharing and tying save
+
+**Tied autoencoder (Quiz 2).** $m$ inputs, a hidden layer with $0.3m$ units (no biases).
+
+| Network | weights stored | count |
+|---|---|---|
+| untied | $W_1\in\mathbb R^{0.3m\times m}$ and $W_2\in\mathbb R^{m\times0.3m}$ | $0.3m^2+0.3m^2=0.6m^2$ |
+| tied ($W_2=W_1^\top$) | only $W_1$ | $0.3m^2$ |
+| ratio $n_1/n_2$ | | **2** (e.g. $m=10$: 60/30) |
+
+**Sharing in a convolution (Week 8 preview).** A $32\times32$ grey image mapped to a $30\times30$ map: a fully connected layer needs $1024\times900=921{,}600$ weights; one shared $3\times3$ filter needs **9**. Same output size, 100,000 times fewer free parameters.
+
 ---
 
-## 6.6 Injecting noise at the input
+## 6.7 Injecting noise at inputs
 
-### 6.6.1 [Derivation] Noise = L2 for a linear model
+### 6.7.1 [Derivation] Noise = L2 for a linear model
 
 Model $\hat y=\sum_iw_ix_i$. Train on noisy inputs $\tilde x_i=x_i+\varepsilon_i$, $\varepsilon_i\sim\mathcal N(0,\sigma^2)$ independent. The prediction becomes $\tilde y=\hat y+\sum_iw_i\varepsilon_i$, and
 $$\mathbb E\big[(\tilde y-y)^2\big]=\mathbb E\big[(\hat y-y)^2\big]+2\,\mathbb E\Big[(\hat y-y)\sum_iw_i\varepsilon_i\Big]+\mathbb E\Big[\Big(\sum_iw_i\varepsilon_i\Big)^2\Big].$$
@@ -367,13 +986,13 @@ $$\mathbb E\big[(\tilde y-y)^2\big]=\mathbb E\big[(\hat y-y)^2\big]+2\,\mathbb E
 - Last term: $\sum_iw_i^2\mathbb E[\varepsilon_i^2]+\sum_{i\ne j}w_iw_j\mathbb E[\varepsilon_i]\mathbb E[\varepsilon_j]=\sigma^2\sum_iw_i^2$.
 
 $$\boxed{\mathbb E\big[(\tilde y-y)^2\big]=\mathbb E\big[(\hat y-y)^2\big]+\sigma^2\lVert\mathbf w\rVert^2}$$
-Training with Gaussian input noise **is** L2 regularization with $\alpha/2=\sigma^2$ (for linear models; approximately for others). The denoising autoencoder of Week 5 is the same idea.
+Training with Gaussian input noise **is** L2 regularization with $\alpha/2=\sigma^2$ (for linear models; approximately for others). The denoising autoencoder of Week 9 is the same idea.
 
 **[Ex]** $\mathbf w=(2,-1)$, $\sigma^2=0.1$: implicit penalty $0.1\times(4+1)=0.5$.
 
 ---
 
-## 6.7 Injecting noise at the output (label smoothing)
+## 6.8 Injecting noise at outputs (label smoothing)
 
 Hard one-hot targets push the network to output probability exactly 1, which needs logits going to infinity: overconfidence and large weights. **Soft targets** with $k$ classes and a small $\varepsilon$:
 $$y_{\text{correct}}=1-\varepsilon,\qquad y_{\text{other}}=\frac{\varepsilon}{k-1}.$$
@@ -389,11 +1008,72 @@ Prediction gives the correct class $0.7$ and $0.0333$ to each of the others:
 
 The smoothed target has a **finite** optimum, so the weights have no reason to grow without bound.
 
+### 6.8.1 [Exam] Cross-entropy with a soft target
+
+**[Ex] Quiz 2.** Five classes, smoothed target $\mathbf y=(0.9,\ 0.025,\ 0.025,\ 0.025,\ 0.025)$, prediction $\hat{\mathbf y}=(0.6,\ 0.1,\ 0.1,\ 0.1,\ 0.1)$.
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | $\mathcal L=-\sum_iy_i\ln\hat y_i$ | (every class contributes now) |
+| 2 | true class: $-0.9\ln0.6=0.9\times0.5108$ | 0.4597 |
+| 3 | other four: $-4\times0.025\ln0.1=0.1\times2.3026$ | 0.2303 |
+| 4 | total | **0.690** |
+| 5 | compare: hard one-hot target | $-\ln0.6=0.511$ |
+
+<div class="fig" role="img" aria-label="Hard one-hot target, smoothed target and a prediction">
+<svg viewBox="0 0 640 240" width="640" style="font-family:var(--font)" aria-hidden="true">
+<text x="320" y="24" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">probability per class</text>
+<line x1="70" y1="196" x2="570" y2="196" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="119.8" x2="570" y2="119.8" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="43.6" x2="570" y2="43.6" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="70" y1="196" x2="570" y2="196" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="70" y1="36" x2="70" y2="196" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="63" y="200" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="63" y="123.8" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.5</text>
+<text x="63" y="47.6" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<rect x="88" y="43.6" width="18" height="152.4" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1.2"/>
+<rect x="110" y="58.9" width="18" height="137.1" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.2"/>
+<rect x="132" y="104.6" width="18" height="91.4" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1.2"/>
+<text x="120" y="212" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">class 1</text>
+<rect x="188" y="196" width="18" height="0.5" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1.2"/>
+<rect x="210" y="192.2" width="18" height="3.8" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.2"/>
+<rect x="232" y="180.8" width="18" height="15.2" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1.2"/>
+<text x="220" y="212" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">class 2</text>
+<rect x="288" y="196" width="18" height="0.5" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1.2"/>
+<rect x="310" y="192.2" width="18" height="3.8" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.2"/>
+<rect x="332" y="180.8" width="18" height="15.2" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1.2"/>
+<text x="320" y="212" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">class 3</text>
+<rect x="388" y="196" width="18" height="0.5" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1.2"/>
+<rect x="410" y="192.2" width="18" height="3.8" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.2"/>
+<rect x="432" y="180.8" width="18" height="15.2" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1.2"/>
+<text x="420" y="212" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">class 4</text>
+<rect x="488" y="196" width="18" height="0.5" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1.2"/>
+<rect x="510" y="192.2" width="18" height="3.8" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1.2"/>
+<rect x="532" y="180.8" width="18" height="15.2" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1.2"/>
+<text x="520" y="212" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">class 5</text>
+<rect x="330" y="50" width="10" height="10" rx="2" style="fill:var(--panel);stroke:var(--fg-2);stroke-width:1"/>
+<text x="346" y="59" text-anchor="start" style="fill:var(--fg-2);font-size:11px;font-weight:600">hard target</text>
+<rect x="330" y="66" width="10" height="10" rx="2" style="fill:var(--green);stroke:var(--green-ink);stroke-width:1"/>
+<text x="346" y="75" text-anchor="start" style="fill:var(--green-ink);font-size:11px;font-weight:600">smoothed ε = 0.1</text>
+<rect x="330" y="82" width="10" height="10" rx="2" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<text x="346" y="91" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:600">prediction ŷ</text>
+</svg>
+<p class="fig-cap">Five classes, true class 1. The hard target asks for probability 1; the smoothed target (ε = 0.1) asks for 0.9 and 0.025 elsewhere. For the prediction (0.6, 0.1, 0.1, 0.1, 0.1) the cross-entropy is 0.511 against the hard target and 0.690 against the soft one; the soft loss is minimised when the prediction equals the soft target itself.</p>
+</div>
+
+**[Derivation] The gradient keeps a finite target.** For softmax outputs, $\partial\mathcal L/\partial z_i=\hat y_i-y_i$ whatever target vector $\mathbf y$ we use (Week 3). With a hard target the gradient at the true class is $\hat y-1<0$ until $\hat y$ reaches 1, which needs an infinite logit. With the soft target it is $\hat y-0.9$, which is **zero** once $\hat y=0.9$: the network has a finite goal and no reason to grow its weights without bound.
+
+| Term | Meaning |
+|---|---|
+| soft target | a probabilistic (non-0/1) label, e.g. 0.9 / 0.025 / … |
+| label smoothing | building that soft target from a one-hot label with a small ε |
+| "noise at the output" | the course's name for the same idea: the label is treated as possibly wrong with probability ε |
+
 ---
 
-## 6.8 Early stopping
+## 6.9 Early stopping
 
-### 6.8.1 The procedure
+### 6.9.1 The procedure
 
 Track validation error during training. Keep the best weights so far. If validation error has not improved for **$p$ epochs** (patience), stop and return the best weights.
 
@@ -411,9 +1091,9 @@ Track validation error during training. Keep the best weights so far. If validat
 
 Training stops after epoch 7 and returns the **epoch-4** weights. (Epoch 6 improved on epoch 5 but not on the best, so it does not reset the counter.)
 
-### 6.8.2 [Derivation] Early stopping behaves like L2
+### 6.9.2 [Derivation] Early stopping behaves like L2
 
-Take the quadratic loss of §6.3.2, start from $\mathbf w_0=\mathbf 0$, run GD with rate $\eta$. In the eigenbasis each component evolves independently (Week 4, §4.1):
+Take the quadratic loss of §6.5.2, start from $\mathbf w_0=\mathbf 0$, run GD with rate $\eta$. In the eigenbasis each component evolves independently (Week 4, §4.1):
 $$(Q^\top\mathbf w_t)_i=\big[1-(1-\eta\lambda_i)^t\big](Q^\top\mathbf w^*)_i.$$
 Compare L2: $(Q^\top\tilde{\mathbf w})_i=\frac{\lambda_i}{\lambda_i+\alpha}(Q^\top\mathbf w^*)_i=\big[1-\frac{\alpha}{\lambda_i+\alpha}\big](Q^\top\mathbf w^*)_i$.
 
@@ -509,13 +1189,13 @@ Same pattern: steep directions are learned fully, flat directions are held back 
 
 ---
 
-## 6.9 Ensemble methods
+## 6.10 Ensemble methods
 
-### 6.9.1 Idea
+### 6.10.1 Idea
 
 Train several models and combine them (average for regression, vote/average probabilities for classification). Ways to get different models: **bagging** (each model trained on a bootstrap sample, i.e. $m$ examples drawn **with replacement**), different architectures, hyperparameters, features or random initialisations.
 
-### 6.9.2 [Derivation] When averaging helps
+### 6.10.2 [Derivation] When averaging helps
 
 Model $i$ has error $\varepsilon_i$ at a test point with $\mathbb E[\varepsilon_i^2]=V$ and $\mathbb E[\varepsilon_i\varepsilon_j]=C$ ($i\ne j$). The ensemble's error is $\frac1k\sum_i\varepsilon_i$:
 $$\mathrm{mse}_{\text{ens}}=\mathbb E\Big[\Big(\frac1k\sum_i\varepsilon_i\Big)^2\Big]=\frac1{k^2}\Big[\underbrace{kV}_{i=j\text{ terms}}+\underbrace{k(k-1)C}_{i\ne j\text{ terms}}\Big]=\boxed{\frac Vk+\frac{k-1}{k}C}$$
@@ -600,11 +1280,97 @@ $$\mathrm{mse}_{\text{ens}}=\mathbb E\Big[\Big(\frac1k\sum_i\varepsilon_i\Big)^2
 <p class="fig-cap">Left: averaging helps only as far as the errors are uncorrelated; correlation C is a floor. Right: for the Quiz-2 values (V = 12) the best case is C = −V with two models, and with many models the mse tends to C.</p>
 </div>
 
+### 6.10.3 Bagging: where the different models come from
+
+Bagging (*bootstrap aggregating*) trains model $k$ on a **bootstrap sample**: $m$ examples drawn **with replacement** from the $m$ training examples. The models differ because they see different data.
+
+<div class="fig" role="img" aria-label="A bootstrap sample and the probability that an example is left out">
+<svg viewBox="0 0 700 250" width="700" style="font-family:var(--font)" aria-hidden="true">
+<text x="160" y="26" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">one bootstrap sample (m = 10)</text>
+<rect x="30" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="41" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">1</text>
+<rect x="32" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="56" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="67" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">2</text>
+<text x="67" y="94" text-anchor="middle" style="fill:var(--red-ink);font-size:13px;font-weight:700">–</text>
+<rect x="82" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="93" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">3</text>
+<text x="93" y="94" text-anchor="middle" style="fill:var(--red-ink);font-size:13px;font-weight:700">–</text>
+<rect x="108" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="119" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">4</text>
+<text x="119" y="94" text-anchor="middle" style="fill:var(--red-ink);font-size:13px;font-weight:700">–</text>
+<rect x="134" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="145" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">5</text>
+<rect x="136" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="160" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="171" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">6</text>
+<rect x="162" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="186" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="197" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">7</text>
+<rect x="188" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="212" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="223" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">8</text>
+<rect x="214" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="238" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="249" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">9</text>
+<rect x="240" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="264" y="46" width="22" height="22" rx="4" style="fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1"/>
+<text x="275" y="61" text-anchor="middle" style="fill:var(--fg);font-size:11px;font-weight:600">10</text>
+<rect x="266" y="80" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="266" y="102" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="266" y="124" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<rect x="266" y="146" width="18" height="18" rx="3" style="fill:var(--blue);stroke:var(--blue-ink);stroke-width:1"/>
+<text x="160" y="170" text-anchor="middle" style="fill:var(--red-ink);font-size:11px;font-weight:600">left out: 3 of 10 examples</text>
+<text x="160" y="186" text-anchor="middle" style="fill:var(--blue-ink);font-size:11px;font-weight:600">drawn twice or more: 1</text>
+<text x="525" y="28" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">P(example never drawn) = (1 − 1/m)ᵐ</text>
+<line x1="380" y1="200" x2="670" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="380" y1="146.7" x2="670" y2="146.7" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="380" y1="101.9" x2="670" y2="101.9" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="380" y1="40" x2="670" y2="40" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="380" y1="40" x2="380" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="433.3" y1="40" x2="433.3" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="492.4" y1="40" x2="492.4" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="551.6" y1="40" x2="551.6" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="610.8" y1="40" x2="610.8" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="670" y1="40" x2="670" y2="200" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/>
+<line x1="380" y1="200" x2="670" y2="200" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<line x1="380" y1="40" x2="380" y2="200" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/>
+<text x="380" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
+<text x="433.3" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">10</text>
+<text x="492.4" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">20</text>
+<text x="551.6" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">30</text>
+<text x="610.8" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">40</text>
+<text x="670" y="215" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">50</text>
+<text x="373" y="204" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text>
+<text x="373" y="150.7" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.2</text>
+<text x="373" y="105.9" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.368</text>
+<text x="373" y="44" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0.6</text>
+<text x="525" y="231" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">dataset size m</text>
+<polyline points="380,200 385.9,133.3 391.8,121 397.8,115.6 403.7,112.6 409.6,110.7 415.5,109.4 421.4,108.4 427.3,107.6 433.3,107 439.2,106.5 445.1,106.1 451,105.8 456.9,105.5 462.9,105.3 468.8,105 474.7,104.9 480.6,104.7 486.5,104.5 492.4,104.4 498.4,104.3 504.3,104.2 510.2,104.1 516.1,104 522,103.9 528,103.8 533.9,103.7 539.8,103.7 545.7,103.6 551.6,103.6 557.6,103.5 563.5,103.5 569.4,103.4 575.3,103.4 581.2,103.3 587.1,103.3 593.1,103.2 599,103.2 604.9,103.2 610.8,103.1 616.7,103.1 622.7,103.1 628.6,103.1 634.5,103 640.4,103 646.3,103 652.2,103 658.2,102.9 664.1,102.9 670,102.9" fill="none" style="stroke:var(--blue-ink);stroke-width:2.6;stroke-linejoin:round"/>
+<line x1="380" y1="101.9" x2="670" y2="101.9" style="stroke:var(--red-ink);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:5 4"/>
+<text x="666" y="95.9" text-anchor="end" style="fill:var(--red-ink);font-size:11px;font-weight:700">1/e ≈ 0.368</text>
+</svg>
+<p class="fig-cap">Left: a bootstrap sample of 10 drawn with replacement from 10 examples (seeded). Some examples appear twice or three times, others not at all, so every bagged model sees a different dataset. Right: the chance that a given example is never drawn, (1 − 1/m)ᵐ, quickly approaches 1/e ≈ 0.368: each model trains on about 63% of the distinct examples.</p>
+</div>
+
+**[Derivation] 63 % rule.** The chance that a given example is not picked in one draw is $1-\frac1m$; in $m$ independent draws it is $(1-\frac1m)^m\to e^{-1}\approx0.368$. So each bootstrap sample contains about **63.2 %** of the distinct examples; the rest (≈ 36.8 %, the "out-of-bag" examples) can serve as a free validation set for that model.
+
+**[Ex]** $m=4$: $(3/4)^4=0.316$; $m=10$: $0.9^{10}=0.349$; $m=1000$: $0.368$.
+
+| Way to build an ensemble | What differs between members | Effect on correlation $C$ |
+|---|---|---|
+| bagging | training data (bootstrap) | lower $C$ |
+| different architectures | function class | lower $C$ |
+| different random initialisations | starting point | some decorrelation (useful for deep nets) |
+| same model, same data, same seed | nothing | $C=V$: no gain |
+
+**[Reasoning]** Ensembles reduce **variance**, not bias: if every member is biased the same way, the average is biased too. That is why bagging works best with **low-bias, high-variance** members (deep trees, big networks).
+
 ---
 
-## 6.10 Dropout
+## 6.11 Dropout
 
-### 6.10.1 The procedure
+### 6.11.1 The procedure
 
 **Training:** at every step, keep each unit (input or hidden) **independently with probability $p$** (the retention probability) and remove it with probability $1-p$, together with its connections. Do forward and backward passes on this **thinned** network; only the surviving weights get gradient updates. Draw a fresh mask at the next step.
 
@@ -619,7 +1385,7 @@ $$\mathrm{mse}_{\text{ens}}=\mathbb E\Big[\Big(\frac1k\sum_i\varepsilon_i\Big)^2
 
 **[Exam] Quiz 2.** $n=10$ units, $p=0.7$: expected active units $=10\times0.7=$ **7**; thinned sub-networks $=$ **$2^{10}$** (not $10$, $10^2$ or $10!$).
 
-### 6.10.2 [Ex] Why weights are scaled by $p$ at test time
+### 6.11.2 [Ex] Why weights are scaled by $p$ at test time
 
 Two hidden units with outputs $h=(2,4)$, outgoing weights $(1,1)$, $p=0.5$. Enumerate the four equally likely masks:
 
@@ -633,11 +1399,11 @@ Two hidden units with outputs $h=(2,4)$, outgoing weights $(1,1)$, $p=0.5$. Enum
 
 The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\times6=3$: it reproduces the **average over all thinned networks** in a single pass (exactly so for a linear output; an excellent approximation otherwise).
 
-### 6.10.3 Why dropout works
+### 6.11.3 Why dropout works
 
 - **Ensemble view:** each step trains a different one of $2^n$ thinned networks; they all **share** weights, so it is an ensemble of exponentially many models at the cost of one. Test-time scaling approximates averaging them.
 - **No co-adaptation:** a unit cannot rely on specific other units being present, so it must learn features that are useful on their own. (Course example: a "nose detector" cannot depend on the "eye detector" always firing; the network learns redundant evidence.)
-- **Noise view:** dropout injects multiplicative noise into hidden units, a cousin of §6.6.
+- **Noise view:** dropout injects multiplicative noise into hidden units, a cousin of §6.7.
 
 <div class="fig" role="img" aria-label="Dropout">
 <svg viewBox="0 0 700 188" width="700" style="font-family:var(--font)" aria-hidden="true">
@@ -728,9 +1494,54 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 - No dropout at test time; only the scaling.
 - Typical values: $p\approx0.8$ for inputs, $0.5$ for hidden units.
 
+### 6.11.4 [Exam] Expected output with dropout at test time
+
+A Quiz-2 trap: before you scale or average anything, **do the forward pass**. Inverted or not, a unit whose pre-activation is negative outputs 0 through ReLU, and nothing that dropout does can change that.
+
+**[Ex]** One hidden ReLU unit with pre-activation $a=-0.5$ feeds a sigmoid output, $\hat y=\sigma(v\,h)$, dropout with $p=0.5$ on the hidden unit.
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | $h=\mathrm{ReLU}(-0.5)$ | 0 |
+| 2 | test time: $h\times p$ (or full net with scaled weights) | still 0 |
+| 3 | $\hat y=\sigma(v\cdot0)=\sigma(0)$ | **0.5** |
+
+Whatever $v$ and $p$ are, the answer is 0.5.
+
+### 6.11.5 Inverted dropout, in numbers
+
+Code libraries usually scale **during training** instead of at test time: keep each unit with probability $p$ and divide the kept outputs by $p$. Then the expected output during training already equals the full output, and the test-time network is used as is.
+
+**[Ex]** $h=(2,4)$, outgoing weights $(1,1)$, $p=0.5$, training mask keeps unit 2 only: inverted dropout passes $(0,\ 4/0.5)=(0,8)$, output $8$. Averaged over the four masks: $\frac{0+4+8+12}{4}=6$, which is exactly the full network's output, so at test time nothing is scaled.
+
+| | standard (course) dropout | inverted dropout |
+|---|---|---|
+| training | keep with prob. $p$, no scaling | keep with prob. $p$, **divide by $p$** |
+| test | all units on, weights $\times p$ | all units on, **no scaling** |
+| expected output | equal in both | equal in both |
+
+### 6.11.6 Backprop through dropout, and the facts the papers test
+
+The mask multiplies the forward signal, so it multiplies the backward gradient too: a dropped unit passes **zero gradient** in that iteration, and its incoming and outgoing weights get no update from that example. Next iteration it may be kept, and then it learns again.
+
+| Statement (Quiz 2) | Verdict |
+|---|---|
+| the keep probability can be chosen differently per layer | ✓ (e.g. 0.8 inputs, 0.5 hidden) |
+| dropout makes the **weights** sparse | ✗ (the *activations* are randomly zeroed; the weights stay dense) |
+| a unit dropped once never gets updated again | ✗ (it is updated whenever it is kept) |
+| at inference all units are on and outputs scaled by $p$ | ✓ |
+| dropout trains an ensemble of $2^n$ weight-sharing networks | ✓ |
+
+<details>
+<summary><b>Try it yourself</b>: a layer of 8 units with p = 0.75. Expected active units, and the inverted-dropout scale factor?</summary>
+
+$8\times0.75=6$ active on average; kept outputs are divided by $0.75$ (multiplied by $1.333$).
+
+</details>
+
 ---
 
-## 6.11 Week-6 exam toolkit & practice set
+## 6.12 Week-6 exam toolkit & practice set
 
 **Diagram — Week 6 at a glance**
 
@@ -756,7 +1567,8 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 <p class="fig-cap">Week 6 on one line.</p>
 </div>
 
-### 6.11.1 Recognition rules
+### 6.12.1 Recognition rules
+
 
 | See | Think |
 |---|---|
@@ -772,8 +1584,24 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 | "early stopping equivalent L2" | $\alpha\approx1/(\eta t)$ |
 | $V$, $C$, $k$ ensemble | $V/k+(k-1)C/k$; $k\to\infty\Rightarrow C$ |
 | dropout counts | $np$ active, $2^n$ thinned nets, test weights $\times p$ |
+| fitted models' predictions at **one** $x$ | mean → bias; population variance ($\div k$) |
+| predictions at **several** test points | variance per point, then average; never pool |
+| train ↓↓ while validation ↑ | overfitting (high variance) |
+| both curves high and flat | underfitting (high bias): add capacity, not L2 |
+| loss grows with epochs | learning rate too high |
+| "choose λ" | lowest **validation** loss |
+| "why is the test error an honest estimate?" | test noise is independent of $\hat f$ ⇒ covariance term 0 |
+| "true error = train error + ?" | $\frac{2\sigma^2}{n}\sum_i\partial\hat f(x_i)/\partial y_i$ = complexity |
+| symmetric quadratic + L2 | $w^*=\frac{c}{c+\lambda}w_D^*$; never larger than $w_D^*$ |
+| L1 vs L2 | L1 ⇒ exact zeros (sparsity, can underfit); L2 ⇒ shrinks |
+| tied vs untied autoencoder | untied/tied parameter ratio 2 |
+| soft-target cross-entropy | sum over **all** classes $-\sum y_i\ln\hat y_i$ |
+| bootstrap | each model sees ≈ 63 % of distinct examples |
+| ReLU pre-activation negative + dropout | output 0 regardless ⇒ σ(0) = 0.5 |
+| "dropout gives sparse weights" | false |
 
-### 6.11.2 Formula sheet
+### 6.12.2 Formula sheet
+
 
 | Formula | Use |
 |---|---|
@@ -785,8 +1613,14 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 | $(1-\eta\lambda_i)^t\approx\frac{\alpha}{\lambda_i+\alpha}$, $\alpha\approx\frac1{\eta t}$ | early stopping ≈ L2 |
 | $\mathrm{mse}_{\text{ens}}=\frac Vk+\frac{k-1}kC$ | ensembles |
 | $np$, $2^n$, $pW$ | dropout |
+| $\mathbb E[(\hat f-y)^2]=\mathbb E[(\hat f-f)^2]+\sigma^2-2\mathbb E[\varepsilon(\hat f-f)]$ | error of one point |
+| $\frac1m\sum_{\text{test}}(\hat f-y)^2\approx\mathbb E[(\hat f-f)^2]+\sigma^2$ | test estimate |
+| $\min_\theta\mathcal L_{\text{train}}+\Omega(\theta)$ | regularised objective |
+| $w^*=\mathrm{sign}(a)\max(|a|-\lambda,0)$ | L1 soft threshold |
+| $(1-\frac1m)^m\to e^{-1}$ | bootstrap left-out fraction |
 
-### 6.11.3 Practice set
+### 6.12.3 Practice set
+
 
 1. True $f(x_0)=5$, $\sigma^2=1$. Five models predict $4,6,5,7,8$. Bias², variance, expected test error?
 2. Hessian eigenvalues 9 and 1, $\alpha=1$, $Q^\top\mathbf w^*=(10,10)$. Find $Q^\top\tilde{\mathbf w}$ and the effective number of parameters.
@@ -800,8 +1634,17 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 10. Least squares with $p=10$ parameters, $m=50$ points, $\sigma^2=0.5$. Expected gap between true and training error?
 11. Multi-select: which reduce variance? (a) more data (b) larger polynomial degree (c) dropout (d) L2 (e) bagging.
 12. Creative: training accuracy 99.8%, validation accuracy 81%, and validation loss started rising at epoch 12 of 60. Diagnose and give a fix from four different sections of this week.
+13. Truth $y=3$ at $x=1$. Four models predict $2.8,\ 3.4,\ 3.0,\ 2.8$. Bias and variance (4 d.p.)?
+14. Model P: train 0.01, test 0.40. Model Q: train 0.35, test 0.38. Model R: train 0.10, test 0.12. Which overfits, which underfits, which would you deploy? Give one fix for each of P and Q.
+15. Test-set squared errors $0.3,0.1,0.4,0.2,0.5$ and $\sigma^2=0.05$. Estimate $\mathbb E[(\hat f-f)^2]$.
+16. Least squares with $p=12$, $n=60$, $\sigma^2=0.5$, training error 0.4. Estimated true error?
+17. $\mathcal L_D=(w_1-2)^2+(w_2+2)^2$ with $\frac\lambda2\lVert\mathbf w\rVert^2$. Find $\mathbf w^*$ as a function of λ, and λ for which $\mathbf w^*=(1,-1)$.
+18. Soft thresholding with $\lambda=0.5$: unregularised optima $a=(1.2,\ -0.3,\ 0.5,\ -2)$. L1 solution? L2 ($\frac\alpha2w^2$ with $\alpha=1$, loss $\frac12(w-a)^2$) solution?
+19. Soft target with 4 classes, $\varepsilon=0.2$ (spread evenly over the 3 wrong classes), prediction $(0.7,0.1,0.1,0.1)$ for true class 1. Cross-entropy?
+20. A dataset has 20 examples. Probability that example 7 is absent from one bootstrap sample?
 
-### 6.11.4 Answers
+### 6.12.4 Answers
+
 
 1. Mean 6, Bias² $=1$; Var $=\frac{4+0+1+1+4}{5}=2$; error $=1+2+1=4$.
 2. Factors $\frac9{10}=0.9$, $\frac12=0.5$ ⇒ $(9,5)$; effective parameters $1.4$.
@@ -814,9 +1657,18 @@ The full network would output $6$. Scaling the weights by $p=0.5$ gives $0.5\tim
 9. $\alpha\approx1/(0.001\times500)=2$.
 10. $\frac{2\times0.5\times10}{50}=0.2$.
 11. (a), (c), (d), (e).
-12. Overfitting (high variance). Fixes: early stopping around epoch 12 (§6.8), L2/weight decay (§6.3), dropout (§6.10), data augmentation (§6.4); ensembles (§6.9) also work.
+12. Overfitting (high variance). Fixes: early stopping around epoch 12 (§6.9), L2/weight decay (§6.5), dropout (§6.11), data augmentation (§6.6); ensembles (§6.10) also work.
+13. Mean $=12/4=3.0$ ⇒ bias $0$. Deviations $-0.2,0.4,0,-0.2$; squares $0.04,0.16,0,0.04$; variance $0.24/4=0.06$.
+14. P overfits (fix: dropout, L2, augmentation, early stopping, more data). Q underfits (fix: more capacity or non-linear features). Deploy R.
+15. Mean $1.5/5=0.3$; minus $\sigma^2$: $0.25$.
+16. $0.4+\frac{2\times0.5\times12}{60}=0.4+0.2=0.6$.
+17. $2(w_1-2)+\lambda w_1=0\Rightarrow w_1=\frac{4}{2+\lambda}$; $w_2=\frac{-4}{2+\lambda}$. $\frac4{2+\lambda}=1\Rightarrow\lambda=2$.
+18. L1: $(0.7,\ 0,\ 0,\ -1.5)$. L2: $a/2=(0.6,\ -0.15,\ 0.25,\ -1)$.
+19. Target $(0.8,\ 0.0667,\ 0.0667,\ 0.0667)$. $\mathcal L=-0.8\ln0.7-3(0.0667)\ln0.1=0.2853+0.4605=0.746$.
+20. $(19/20)^{20}=0.358$.
 
-### 6.11.5 Worked solutions, line by line
+### 6.12.5 Worked solutions, line by line
+
 
 **Q1.**
 
@@ -840,4 +1692,29 @@ Patience is counted from the **last improvement of the best value** (epoch 5), s
 
 **Q6.** $\frac Vk=\frac84=2$; $\frac{k-1}{k}C=\frac34\times2=1.5$; total $3.5$. With independent errors ($C=0$) it would be $2$, a factor $k=4$ below a single model's $8$; the correlation costs the extra $1.5$.
 
----
+**Q17.**
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | $\partial/\partial w_1$: $2(w_1-2)+\lambda w_1=0$ | $w_1(2+\lambda)=4$ |
+| 2 | $\partial/\partial w_2$: $2(w_2+2)+\lambda w_2=0$ | $w_2(2+\lambda)=-4$ |
+| 3 | $\mathbf w^*$ | $\frac{1}{2+\lambda}(4,-4)=\frac{2}{2+\lambda}\mathbf w_D^*$ |
+| 4 | $\frac{4}{2+\lambda}=1$ | $\lambda=2$ |
+
+**Q19.**
+
+| Line | Calculation | Result |
+|---|---|---|
+| 1 | soft target $1-\varepsilon=0.8$; others $0.2/3$ | $(0.8,0.0667,0.0667,0.0667)$ |
+| 2 | $-0.8\ln0.7=0.8\times0.3567$ | 0.2853 |
+| 3 | $-3\times0.0667\times\ln0.1=0.2\times2.3026$ | 0.4605 |
+| 4 | sum | 0.746 |
+
+### 6.12.6 Reasoning drills (new variants the exam can throw)
+
+1. **"Doubling the training set: what happens to training error, test error and the gap?"** Training error usually **rises** a little (harder to fit more points exactly), test error falls (variance ↓), and the Stein gap $2\sigma^2p/n$ halves.
+2. **"A model has zero training error. What do you know about its true error?"** Nothing good: the covariance term may be as large as it can be (memorisation). Only a held-out estimate tells you.
+3. **"Why is it wrong to pick the dropout rate using the test set?"** The test set then becomes part of training (model selection), and its error is no longer an unbiased estimate (§6.3.2 requires independence).
+4. **"An ensemble of 10 identical copies of the same trained network."** $C=V$, so mse $=V$: no improvement at all.
+5. **"Gaussian noise on the inputs of a deep ReLU net is *exactly* L2."** False: the equivalence is exact only for linear models (§6.7.1); for deep nets it is an approximation.
+6. **"Label smoothing changes the argmax prediction of a trained net."** Usually not; it changes how **confident** the net is, and keeps the logits finite.

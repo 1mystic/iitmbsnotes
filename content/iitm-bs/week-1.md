@@ -69,7 +69,7 @@ flowchart LR
 | 1989 | **Universal approximation theorem** | One hidden layer suffices *in principle* (Week 2) |
 | 2006 | Unsupervised pre-training (Hinton) | Deep nets trainable again ("deep revival") |
 | 2009–12 | ImageNet; **AlexNet (2012)** | GPUs + data + ReLU → deep learning boom |
-| 2011–14 | AdaGrad, RMSProp, Adam | Week 4 optimisers |
+| 2011–14 | AdaGrad, RMSProp, Adam | Week 5 optimisers |
 | 2017 | Transformer | Week 12 |
 
 **[Exam]** *History questions are 1-mark ordering/attribution. Remember the **causal chain**: no learning (MP) → learning but linear only (perceptron) → XOR critique → backprop → depth.*
