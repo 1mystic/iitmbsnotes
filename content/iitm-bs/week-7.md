@@ -21,9 +21,6 @@ order: 7
   - 7.6 GELU to SiLU
   - 7.7 Week-7 exam toolkit & practice set
 
-> [!NOTE]
-> Sections now follow the lesson plan (L7.1–L7.6). Better weight initialization and batch normalization (previously §7.4–§7.5) are not in this week's lesson plan; they are kept unchanged in **Week 7 Supplementary: Initialization and Batch Norm**, listed between Week 7 and Week 8.
-
 ---
 
 ## 7.0 Week-7 map

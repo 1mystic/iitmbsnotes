@@ -32,9 +32,6 @@ order: 8
   - 8.16 Fooling deep convolutional neural networks
   - 8.17 Week-8 exam toolkit & practice set
 
-> [!NOTE]
-> The word-representation material that used to open this note (one-hot, PPMI, SVD, CBOW, skip-gram, negative sampling, GloVe) is not in the Week 8 lesson plan. It is kept in full in the separate note **Supplementary: Word Representations**, listed between Week 8 and Week 9.
-
 ---
 
 ## 8.0 Week-8 map

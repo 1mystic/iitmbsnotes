@@ -23,9 +23,6 @@ order: 5
   - 5.9 Comparison of all optimisers
   - 5.10 Week-5 exam toolkit & practice set
 
-> [!NOTE]
-> Sections 5.2–5.9 were previously part of the Week 4 notes (old §4.5–§4.7). They now sit where the course lesson plan puts them. Week 4 keeps gradient descent, momentum, NAG and stochastic / mini-batch GD.
-
 ---
 
 ## 5.0 Week-5 map

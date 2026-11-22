@@ -26,9 +26,6 @@ order: 6
   - 6.11 Dropout
   - 6.12 Week-6 exam toolkit & practice set
 
-> [!NOTE]
-> Sections now follow the lesson plan (L6.1–L6.11). The Stein's-lemma derivation that used to be §6.2 is in §6.4 (true error vs model complexity); §6.2 and §6.3 are new.
-
 ---
 
 ## 6.0 Week-6 map
