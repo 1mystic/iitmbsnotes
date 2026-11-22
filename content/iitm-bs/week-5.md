@@ -954,7 +954,7 @@ $$u_t=\max\big(\beta u_{t-1},\ |\nabla w_t|\big),\qquad w_{t+1}=w_t-\frac{\eta}{
 
 **Line by line** on $\mathcal L=w^2$, $w_0=1$, $\eta=0.1$, $\beta=0.9$:
 
-| $t$ | $g_t$ | $\beta u_{t-1}$ | $u_t=\max(\cdot,|g_t|)$ | step $\eta g/u$ | $w_{t+1}$ |
+| $t$ | $g_t$ | $\beta u_{t-1}$ | $u_t=\max(\cdot,\vert g_t\vert )$ | step $\eta g/u$ | $w_{t+1}$ |
 |---|---|---|---|---|---|
 | 1 | 2.000 | 0 | 2.000 | 0.1000 | 0.9000 |
 | 2 | 1.800 | 1.800 | 1.800 | 0.1000 | 0.8000 |
@@ -1046,7 +1046,7 @@ $$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad \hat m_t=\frac{m_t}{1-\beta_1^{\,t}},\
 | Situation | $L^2$ denominator (RMSProp / Adam) | $L^\infty$ denominator (MaxProp / AdaMax) |
 |---|---|---|
 | one huge gradient spike | $\sqrt v$ jumps by only $\sqrt{1-\beta}$ of the spike; the step at the spike is about $3\eta$ | $u$ jumps to the spike; step exactly $\eta$ |
-| long run of zero gradients (sparse feature), then a gradient | $v$ has decayed towards 0, so the first new step is large | $u$ also decays, but the new $|g|$ resets it, so the step is at most $\eta$ |
+| long run of zero gradients (sparse feature), then a gradient | $v$ has decayed towards 0, so the first new step is large | $u$ also decays, but the new $\vert g\vert $ resets it, so the step is at most $\eta$ |
 | gradients of steady size | similar behaviour | similar behaviour |
 
 **[Exam] One-liners.** "Adam's $v_t$ is $L^2$-based; AdaMax uses the $L^\infty$ norm" ✓. "AdaMax needs bias correction for $u_t$" ✗. "MaxProp is to RMSProp what AdaMax is to Adam" ✓.
@@ -1720,7 +1720,7 @@ flowchart TD
 | AdaDelta statements | numerator = past **updates**; no $\eta$; $v$ grows in steep regions |
 | Adam without bias correction | first steps several times too large ($3.16\eta$ at $t=1$) |
 | "RMSProp + momentum" | Adam; "Adam + Nesterov" ⇒ NAdam |
-| "max of past gradients" | $u=\max(\beta u,|g|)$: MaxProp (RMSProp) / AdaMax (Adam); step $\le\eta$ |
+| "max of past gradients" | $u=\max(\beta u,\vert g\vert )$: MaxProp (RMSProp) / AdaMax (Adam); step $\le\eta$ |
 | line search with candidates | largest η satisfying $J(w-\eta g)\le J(w)-c\eta\lVert g\rVert^2$ |
 | warm restarts / cyclical | escape sharp minima / saddles; global, not per-parameter |
 
@@ -1735,10 +1735,10 @@ flowchart TD
 | $v=\max(\beta_2v,\lvert g\rvert)$ | AdaMax |
 | $\eta_{\min}+\frac{\eta_{\max}-\eta_{\min}}2(1+\cos\frac{\pi(t\bmod(T+1))}{T})$ | cosine restarts |
 | $\frac{\partial\mathcal L}{\partial w_i}\propto x_i$ | why sparse features starve |
-| $u_t=\max(\beta u_{t-1},|g_t|)$, step $\eta g/u$ | MaxProp |
-| $u_t=\max(\beta_2u_{t-1},|g_t|)$, step $\eta\hat m/u$ | AdaMax |
+| $u_t=\max(\beta u_{t-1},\vert g_t\vert )$, step $\eta g/u$ | MaxProp |
+| $u_t=\max(\beta_2u_{t-1},\vert g_t\vert )$, step $\eta\hat m/u$ | AdaMax |
 | $w\leftarrow w-\frac{\eta}{\sqrt{\hat v}+\epsilon}\big(\beta_1\hat m_t+\frac{(1-\beta_1)g_t}{1-\beta_1^t}\big)$ | NAdam |
-| $|\Delta w_0|=\sqrt\epsilon/\sqrt{1-\beta}$ | AdaDelta's first step |
+| $\vert \Delta w_0\vert =\sqrt\epsilon/\sqrt{1-\beta}$ | AdaDelta's first step |
 | $J(w-\eta g)\le J(w)-c\eta\lVert g\rVert^2$ | backtracking (Armijo) |
 | $\eta_t=\eta_{\max}t/k$, $t\le k$ | linear warm-up |
 
@@ -1799,7 +1799,7 @@ flowchart TD
 
 **Q10.** MaxProp vs RMSProp on a spike.
 
-| $t$ | $g$ | MaxProp $u=\max(0.9u,|g|)$ | MaxProp step $0.1g/u$ | RMSProp $v=0.9v+0.1g^2$ | RMSProp step $0.1g/\sqrt v$ |
+| $t$ | $g$ | MaxProp $u=\max(0.9u,\vert g\vert )$ | MaxProp step $0.1g/u$ | RMSProp $v=0.9v+0.1g^2$ | RMSProp step $0.1g/\sqrt v$ |
 |---|---|---|---|---|---|
 | 1 | 1 | 1 | 0.1 | 0.1 | 0.316 |
 | 2 | 10 | 10 | 0.1 | 10.09 | 0.315 |

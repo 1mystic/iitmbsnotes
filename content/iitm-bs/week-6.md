@@ -763,7 +763,7 @@ $$\tilde{\mathcal L}=\mathcal L(\mathbf w)+\lambda\lVert\mathbf w\rVert_1=\mathc
 **[Derivation] One coordinate.** Take $\mathcal L=\frac12(w-a)^2$. With L2 ($\frac\alpha2w^2$): $w^*=\frac{a}{1+\alpha}$, never exactly 0 unless $a=0$. With L1 ($\lambda|w|$), set the (sub)gradient to zero: for $w>0$, $w-a+\lambda=0\Rightarrow w=a-\lambda$, valid only if $a>\lambda$; similarly for $w<0$. Otherwise the best choice is $w=0$:
 $$w^*=\mathrm{sign}(a)\,\max(|a|-\lambda,\ 0)\qquad\text{(soft thresholding).}$$
 
-| $a$ (unregularised optimum) | L2, $\alpha=1$: $a/2$ | L1, $\lambda=1$: $\mathrm{sign}(a)\max(|a|-1,0)$ |
+| $a$ (unregularised optimum) | L2, $\alpha=1$: $a/2$ | L1, $\lambda=1$: $\mathrm{sign}(a)\max(\vert a\vert -1,0)$ |
 |---|---|---|
 | 3 | 1.5 | 2 |
 | 0.8 | 0.4 | **0** |
@@ -805,7 +805,7 @@ L2 shrinks everything **proportionally**; L1 subtracts a **constant** and clips 
 
 | | L2 (weight decay) | L1 |
 |---|---|---|
-| penalty | $\frac\alpha2\sum w_i^2$ | $\lambda\sum|w_i|$ |
+| penalty | $\frac\alpha2\sum w_i^2$ | $\lambda\sum\vert w_i\vert $ |
 | gradient of penalty | $\alpha w$ (shrinks big weights hardest) | $\lambda\,\mathrm{sign}(w)$ (same push on every weight) |
 | typical result | many small, non-zero weights | **sparse** weights, automatic feature selection |
 | risk | — | too large λ removes useful features ⇒ underfits |
@@ -1613,7 +1613,7 @@ $8\times0.75=6$ active on average; kept outputs are divided by $0.75$ (multiplie
 | $\mathbb E[(\hat f-y)^2]=\mathbb E[(\hat f-f)^2]+\sigma^2-2\mathbb E[\varepsilon(\hat f-f)]$ | error of one point |
 | $\frac1m\sum_{\text{test}}(\hat f-y)^2\approx\mathbb E[(\hat f-f)^2]+\sigma^2$ | test estimate |
 | $\min_\theta\mathcal L_{\text{train}}+\Omega(\theta)$ | regularised objective |
-| $w^*=\mathrm{sign}(a)\max(|a|-\lambda,0)$ | L1 soft threshold |
+| $w^*=\mathrm{sign}(a)\max(\vert a\vert -\lambda,0)$ | L1 soft threshold |
 | $(1-\frac1m)^m\to e^{-1}$ | bootstrap left-out fraction |
 
 ### 6.12.3 Practice set

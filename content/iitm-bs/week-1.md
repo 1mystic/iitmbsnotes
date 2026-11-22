@@ -1176,8 +1176,8 @@ flowchart TD
 | $\mathbf w\leftarrow\mathbf w\pm\mathbf x$ / $\mathbf w\leftarrow\mathbf w+y\mathbf x$ | PLA |
 | $(\mathbf w+\mathbf x)^\top\mathbf x=\mathbf w^\top\mathbf x+\|\mathbf x\|^2$ | why PLA works |
 | $\cos\alpha=\frac{\mathbf w^\top\mathbf x}{\|\mathbf w\|\|\mathbf x\|}$ | angle questions |
-| $\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|}$ | distance to boundary |
-| conjunction: $\pm1$ weights, $\theta=|P|$; disjunction: $\theta=1-|N|$ | clause recipes |
+| $\frac{\vert \mathbf w^\top\mathbf x+b\vert }{\|\mathbf w\|}$ | distance to boundary |
+| conjunction: $\pm1$ weights, $\theta=\vert P\vert $; disjunction: $\theta=1-\vert N\vert $ | clause recipes |
 | $k\le1/\delta^2$ | convergence bound |
 
 ### 1.12.3 Practice set (answers at the end)

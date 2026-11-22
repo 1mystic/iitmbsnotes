@@ -2512,7 +2512,7 @@ The minimum-norm solution reproduces $\phi_0$ exactly but is **not** the origina
 | Image | TV |
 |---|---|
 | constant $\begin{pmatrix}2&2&2\\2&2&2\\2&2&2\end{pmatrix}$ | 0 |
-| one vertical edge, columns $(1,1,3)$ in every row | 3 rows $\times|3-1|=6$ |
+| one vertical edge, columns $(1,1,3)$ in every row | 3 rows $\times\vert 3-1\vert =6$ |
 | checkerboard $\begin{pmatrix}1&3&1\\3&1&3\\1&3&1\end{pmatrix}$ | $12$ neighbour pairs $\times2=24$ |
 
 > [!WARNING]
@@ -3182,7 +3182,7 @@ $0.01\cdot1000\cdot0.02=0.2$; with $n=100{,}000$: $20$. Same $\epsilon$, 100 tim
 
 | Line | Calculation | Result |
 |---|---|---|
-| 1 | shift $=\epsilon\,n\,\overline{|w|}$ with $n=1000$ | $0.01\cdot1000\cdot0.02=0.2$ |
+| 1 | shift $=\epsilon\,n\,\overline{\vert w\vert }$ with $n=1000$ | $0.01\cdot1000\cdot0.02=0.2$ |
 | 2 | with $n=100{,}000$ | $20$ |
 | 3 | compare with margin $1.5$ | $0.2<1.5$: no flip; $20>1.5$: flips |
 
