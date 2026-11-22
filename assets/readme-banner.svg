@@ -15,8 +15,8 @@
   <path d="M1034 80h68M1034 101h46" stroke="#86691a" stroke-width="7" stroke-linecap="round" opacity=".7"/>
   <path d="M902 98h52M902 119h34" stroke="#a44a4d" stroke-width="7" stroke-linecap="round" opacity=".7"/>
   <!-- centred title -->
-  <path d="M388 72h424" stroke="#232628" stroke-width="3" stroke-linecap="round" opacity=".16"/>
-  <text x="600" y="116" text-anchor="middle" fill="#232628" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="700">Deep Learning Notes</text>
+  <path d="M440 120h320" stroke="#232628" stroke-width="3" stroke-linecap="round" opacity=".16"/>
+  <text x="600" y="102" text-anchor="middle" fill="#232628" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="700">Deep Learning Notes</text>
   <text x="600" y="150" text-anchor="middle" fill="#4a5053" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18">Derivations, intuition and exam-ready patterns</text>
 </g>
 </svg>
