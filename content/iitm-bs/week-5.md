@@ -438,7 +438,7 @@ So $w_1=1$, $v_1=20$, $w_2\approx0.553$.
 <circle cx="650.5" cy="91.5" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
 <circle cx="675" cy="91.5" r="3.2" style="fill:var(--blue-ink);stroke:var(--blue-ink);stroke-width:1"/>
 <text x="411" y="66" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:700">1/√16 = 0.25</text>
-<text x="439.5" y="73.8" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:700">1/√20 = 0.224</text>
+<text x="470" y="80" text-anchor="start" style="fill:var(--blue-ink);font-size:11px;font-weight:700">1/√20 = 0.224</text>
 </svg>
 <p class="fig-cap">The exam trace (L = w², η = 1, w₀ = 2). The first step jumps exactly to w = 1 (η·sign g), then the accumulated v keeps growing, so the effective rate η/√v only falls and the steps shrink: AdaGrad never overshoots here, it just slows down.</p>
 </div>
@@ -524,8 +524,8 @@ When gradients stop, RMSProp **forgets** and its rate **rises**; AdaGrad's rate 
 <text x="508" y="195.4" text-anchor="start" style="fill:var(--yellow-ink);font-size:11px;font-weight:700">β = 0.9:  ×2.72</text>
 <polyline points="60,216 83.2,215.9 106.3,215.8 129.5,215.6 152.6,215.5 175.8,215.4 198.9,215.3 222.1,215.1 245.3,215 268.4,214.9 291.6,214.8 314.7,214.6 337.9,214.5 361.1,214.4 384.2,214.3 407.4,214.1 430.5,214 453.7,213.9 476.8,213.8 500,213.7" fill="none" style="stroke:var(--green-ink);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round"/>
 <text x="508" y="217.7" text-anchor="start" style="fill:var(--green-ink);font-size:11px;font-weight:700">β = 0.99:  ×1.1</text>
-<text x="280" y="242" text-anchor="middle" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">steps after the gradient disappears</text>
-<text x="280" y="258" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">each step multiplies the rate by 1/√β</text>
+<text x="280" y="256" text-anchor="middle" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">steps after the gradient disappears</text>
+<text x="280" y="268" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">each step multiplies the rate by 1/√β</text>
 </svg>
 <p class="fig-cap">β is RMSProp's memory length. With β = 0.99 it remembers the old big gradient for ~100 steps and the rate barely moves; with β = 0.5 it forgets within a couple of steps and the rate explodes (×724 after 19 steps). Smaller β adapts faster but is noisier.</p>
 </div>

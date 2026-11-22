@@ -516,7 +516,15 @@ mark.ann.flash { animation: flash 1.6s ease; }
 
 /* ---------- print / save as PDF ---------- */
 @media print {
-  @page { margin: 16mm 14mm 20mm; }
+  /* footer is drawn by the browser in the page-margin box, so it lands at the true bottom of every page for any paper size / scale / margins chosen in the print dialog */
+  @page {
+    margin: 16mm 14mm 20mm;
+    @bottom-center {
+      content: "Deep Learning  |  IITM BS DSA  |  Atharv K (1mystic)  |  2026";
+      font: 8pt system-ui, -apple-system, "Segoe UI", sans-serif; color: #656b6e; letter-spacing: .02em;
+      vertical-align: middle; padding-top: 2mm; border-top: .5pt solid #c4c9c4;
+    }
+  }
   :root, :root[data-theme] {
     color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f4f5f4; --panel: #fff; --code-bg: #f1f3f1;
     --line: #dde1dd; --line-strong: #c4c9c4; --fg: #14181a; --fg-2: #33383b; --muted: #656b6e;
@@ -539,11 +547,4 @@ mark.ann.flash { animation: flash 1.6s ease; }
   .fig { margin: .6em 0; padding: 6px 8px 2px; }
   .fig-cap { margin: 3px 2px 3px; font-size: 8.5pt; line-height: 1.4; }
   .doc a { color: inherit; text-decoration: none; }
-  /* footer on every printed page: a fixed pseudo-element repeats per page and is not a DOM node, so it can't be deleted by the reader */
-  body::after {
-    content: "Deep Learning  |  IITM BS DSA  |  Atharv K (1mystic)  |  2026";
-    display: block !important; position: fixed; left: 0; right: 0; bottom: -13mm; z-index: 2147483647;
-    padding-top: 2mm; border-top: .5pt solid #c4c9c4; text-align: center;
-    font: 8pt/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; color: #656b6e !important; opacity: 1 !important; visibility: visible !important;
-  }
 }

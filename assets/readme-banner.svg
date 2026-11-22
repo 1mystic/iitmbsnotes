@@ -3,13 +3,20 @@
   <desc id="desc">A pastel notebook-inspired banner for the Deep Learning Notes project.</desc>
   <rect width="1200" height="220" rx="18" fill="#f8f9f8"/>
   <path d="M0 42h1200M0 84h1200M0 126h1200M0 168h1200" stroke="#e3e7e3"/>
-  <path d="M72 0v220" stroke="#f2a6a6" stroke-width="2"/>
-  <rect x="112" y="42" width="142" height="104" rx="16" fill="#d0e1f6"/>
-  <rect x="278" y="70" width="132" height="82" rx="16" fill="#cde8d4"/>
-  <rect x="1010" y="35" width="112" height="112" rx="56" fill="#f8ebbb"/>
-  <circle cx="928" cy="156" r="28" fill="#f7d3d3"/>
-  <path d="M146 80h76M146 101h54M314 98h60M314 119h39" stroke="#2c5f99" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-  <path d="M482 83h376" stroke="#232628" stroke-width="3" stroke-linecap="round" opacity=".16"/>
-  <text x="482" y="122" fill="#232628" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="750">Deep Learning Notes</text>
-  <text x="484" y="151" fill="#4a5053" font-family="Inter, Arial, sans-serif" font-size="16">Derivations, intuition and exam-ready patterns</text>
+  <!-- left cluster -->
+  <g transform="translate(0 12)">
+  <rect x="70" y="42" width="128" height="104" rx="16" fill="#d0e1f6"/>
+  <rect x="214" y="70" width="116" height="82" rx="16" fill="#cde8d4"/>
+  <path d="M102 80h68M102 101h46" stroke="#2c5f99" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M244 98h52M244 119h34" stroke="#2e6a46" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <!-- right cluster (mirror) -->
+  <rect x="1002" y="42" width="128" height="104" rx="16" fill="#f8ebbb"/>
+  <rect x="870" y="70" width="116" height="82" rx="16" fill="#f7d3d3"/>
+  <path d="M1034 80h68M1034 101h46" stroke="#86691a" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M902 98h52M902 119h34" stroke="#a44a4d" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <!-- centred title -->
+  <path d="M388 72h424" stroke="#232628" stroke-width="3" stroke-linecap="round" opacity=".16"/>
+  <text x="600" y="116" text-anchor="middle" fill="#232628" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="700">Deep Learning Notes</text>
+  <text x="600" y="150" text-anchor="middle" fill="#4a5053" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18">Derivations, intuition and exam-ready patterns</text>
+</g>
 </svg>

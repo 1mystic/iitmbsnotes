@@ -259,7 +259,7 @@ With $\eta=0.1$ the factors are $r_x=-1.5$ (growing) and $r_y=0.9$; with $\eta=0
 <circle r="5" style="fill:var(--fg)"><animateMotion dur="8.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1" path="M405,121.4 L455,157.1 L505,103.6 L555,183.9 L605,63.4 L655,244.2"/></circle>
 <text x="649" y="236.1" text-anchor="end" style="fill:var(--red-ink);font-size:11px;font-weight:700">x: −7.6</text>
 <text x="649" y="119.3" text-anchor="end" style="fill:var(--blue-ink);font-size:11px;font-weight:700">y: 0.59</text>
-<text x="530" y="276" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
+<text x="530" y="286" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
 </svg>
 <p class="fig-cap">Left: even with a safe rate the path bounces between the steep walls (x flips sign every step) while creeping towards the minimum along the shallow direction. Right: just above the safe limit (η = 0.1 > 2/25 = 0.08) the steep coordinate grows by 1.5× every step and the run blows up.</p>
 </div>
@@ -364,7 +364,7 @@ $$\mathbf u_t=\nabla\mathbf w_t+\beta\nabla\mathbf w_{t-1}+\beta^2\nabla\mathbf 
 <text x="656" y="54.9" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:700">10 = 1/(1 − β)</text>
 <text x="422.5" y="85.8" text-anchor="start" style="fill:var(--green-ink);font-size:11px;font-weight:700">steady g = 1: u → 10</text>
 <text x="422.5" y="198.4" text-anchor="start" style="fill:var(--red-ink);font-size:11px;font-weight:700">alternating g: u stays near ±0.5</text>
-<text x="535" y="238" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
+<text x="535" y="248" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
 </svg>
 <p class="fig-cap">Momentum is a weighted memory: the newest gradient counts fully, older ones fade by a factor 0.9 per step (left). A consistent slope keeps adding up (u → 10g), but a zig-zag that alternates sign cancels itself out (right): momentum is a low-pass filter.</p>
 </div>
@@ -426,7 +426,7 @@ Solutions behave like $r^t$ with $r^2-(1+\beta-\eta\lambda)r+\beta=0$. If the ro
 <circle cx="86.2" cy="39.9" r="9" style="fill:var(--panel);stroke:var(--red-ink);stroke-width:2"/>
 <text x="86.2" y="44.4" text-anchor="middle" style="fill:var(--red-ink);font-size:12px;font-weight:700">V</text>
 <line x1="70" y1="288" x2="92" y2="288" style="stroke:var(--muted);stroke-width:3;stroke-linecap:round"/><text x="98" y="292" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">S: β = 0</text><line x1="200" y1="288" x2="222" y2="288" style="stroke:var(--green-ink);stroke-width:3;stroke-linecap:round"/><text x="228" y="292" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">T: β = 0.5</text><line x1="330" y1="288" x2="352" y2="288" style="stroke:var(--blue-ink);stroke-width:3;stroke-linecap:round"/><text x="358" y="292" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">U: β = 0.9</text><line x1="460" y1="288" x2="482" y2="288" style="stroke:var(--red-ink);stroke-width:3;stroke-linecap:round"/><text x="488" y="292" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">V: β = 0.99</text>
-<text x="305" y="274" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
+<text x="305" y="288" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
 </svg>
 <p class="fig-cap">L = (w − 5)², w₀ = −5, η = 0.04. S (β = 0) is plain GD: smooth but slow. T (β = 0.5) is the fastest and never overshoots. U (β = 0.9) rings with a slowly shrinking swing, and V (β = 0.99) is still ringing after 140 steps. More momentum means longer ringing.</p>
 </div>
@@ -543,7 +543,7 @@ $\mathcal L=w^2$, $w_0=1$, $\eta=0.1$, $\beta=0.9$:
 **[!]** The look-ahead uses $\eta\beta\mathbf u_{t-1}$, not $\eta\mathbf u_{t-1}$.
 
 <div class="fig" role="img" aria-label="Animation: three balls rolling into a parabola and their positions over time">
-<svg viewBox="0 0 700 266" width="700" style="font-family:var(--font)" aria-hidden="true">
+<svg viewBox="0 0 700 284" width="700" style="font-family:var(--font)" aria-hidden="true">
 <text x="165" y="28" text-anchor="middle" style="fill:var(--fg);font-size:12.5px;font-weight:700">balls on the bowl L = w²</text>
 <line x1="40" y1="220" x2="290" y2="220" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/><line x1="40" y1="106.7" x2="290" y2="106.7" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/><line x1="60.8" y1="50" x2="60.8" y2="220" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/><line x1="165" y1="50" x2="165" y2="220" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/><line x1="269.2" y1="50" x2="269.2" y2="220" style="stroke:var(--line);stroke-width:1;stroke-linecap:round"/><line x1="40" y1="220" x2="290" y2="220" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/><line x1="40" y1="50" x2="40" y2="220" style="stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round"/><text x="60.8" y="235" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">-1</text><text x="165" y="235" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">0</text><text x="269.2" y="235" text-anchor="middle" style="fill:var(--muted);font-size:11px;font-weight:400">1</text><text x="33" y="224" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">0</text><text x="33" y="110.7" text-anchor="end" style="fill:var(--muted);font-size:11px;font-weight:400">1</text>
 <polyline points="40,56.8 43.2,65 46.3,72.9 49.5,80.6 52.7,88.2 55.8,95.5 59,102.6 62.2,109.5 65.3,116.2 68.5,122.7 71.6,129 74.8,135 78,140.9 81.1,146.5 84.3,152 87.5,157.2 90.6,162.2 93.8,167 97,171.6 100.1,176 103.3,180.2 106.5,184.2 109.6,188 112.8,191.5 115.9,194.9 119.1,198 122.3,200.9 125.4,203.7 128.6,206.2 131.8,208.5 134.9,210.6 138.1,212.4 141.3,214.1 144.4,215.6 147.6,216.8 150.8,217.9 153.9,218.7 157.1,219.3 160.3,219.8 163.4,220 166.6,220 169.7,219.8 172.9,219.3 176.1,218.7 179.2,217.9 182.4,216.8 185.6,215.6 188.7,214.1 191.9,212.4 195.1,210.6 198.2,208.5 201.4,206.2 204.6,203.7 207.7,200.9 210.9,198 214.1,194.9 217.2,191.5 220.4,188 223.5,184.2 226.7,180.2 229.9,176 233,171.6 236.2,167 239.4,162.2 242.5,157.2 245.7,152 248.9,146.5 252,140.9 255.2,135 258.4,129 261.5,122.7 264.7,116.2 267.8,109.5 271,102.6 274.2,95.5 277.3,88.2 280.5,80.6 283.7,72.9 286.8,65 290,56.8" fill="none" style="stroke:var(--line-strong);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/>
@@ -560,8 +560,8 @@ $\mathcal L=w^2$, $w_0=1$, $\eta=0.1$, $\beta=0.9$:
 <text x="450.5" y="217.3" text-anchor="start" style="fill:var(--blue-ink);font-size:10.5px;font-weight:700">momentum dips to −0.71</text>
 <circle cx="442.5" cy="170.5" r="4" style="fill:var(--green-ink);stroke:var(--green-ink);stroke-width:1"/>
 <text x="469.1" y="174.5" text-anchor="start" style="fill:var(--green-ink);font-size:10.5px;font-weight:700">NAG dips to −0.33</text>
-<line x1="200" y1="252" x2="222" y2="252" style="stroke:var(--muted);stroke-width:3;stroke-linecap:round"/><text x="228" y="256" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">vanilla GD</text><line x1="330" y1="252" x2="352" y2="252" style="stroke:var(--blue-ink);stroke-width:3;stroke-linecap:round"/><text x="358" y="256" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">momentum</text><line x1="460" y1="252" x2="482" y2="252" style="stroke:var(--green-ink);stroke-width:3;stroke-linecap:round"/><text x="488" y="256" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">NAG</text>
-<text x="515" y="244" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
+<line x1="200" y1="270" x2="222" y2="270" style="stroke:var(--muted);stroke-width:3;stroke-linecap:round"/><text x="228" y="274" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">vanilla GD</text><line x1="330" y1="270" x2="352" y2="270" style="stroke:var(--blue-ink);stroke-width:3;stroke-linecap:round"/><text x="358" y="274" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">momentum</text><line x1="460" y1="270" x2="482" y2="270" style="stroke:var(--green-ink);stroke-width:3;stroke-linecap:round"/><text x="488" y="274" text-anchor="start" style="fill:var(--fg-2);font-size:11.5px;font-weight:400">NAG</text>
+<text x="515" y="257" text-anchor="middle" style="fill:var(--fg-2);font-size:11px;font-weight:400">step t</text>
 </svg>
 <p class="fig-cap">The same bowl (L = w², η = 0.1, β = 0.9). Vanilla GD (grey) slows as the slope flattens, momentum (blue) arrives fast but sails past the bottom and rings, and NAG (green) brakes earlier so its overshoot is less than half as deep.</p>
 </div>
