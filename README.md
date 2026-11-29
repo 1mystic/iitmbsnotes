@@ -2,7 +2,7 @@
 
 
 
-![Deep Learning Notes](assets/readme-banner.svg)
+![iitmbsnotes](assets/readme-banner.svg)
 
 **A static, fast, pastel-coloured home for markdown notes.**
 No framework. No build step for the site itself.
@@ -34,6 +34,7 @@ Everything below is loaded lazily, only when a note actually needs it.
 | **AI: SMPS IITM** | Weeks 0–12, guidebook, workbook, mock quiz | Quiz 1 and Quiz 2 cheat sheets, Quiz 2 Lesson Lab, Quiz 2 solved papers, practice assignments (Weeks 5–8), [AI Search Studio](https://aisearchstudio.pages.dev/) |
 | **Granular DL Concepts** | Backpropagation derivations, backprop formula sheet | |
 | **Algorithmic and Search Problems** | Parent of AI: SMPS IITM | TSP visual essay |
+| **Data Science IITM BS Notes** | | [Syllabus](https://iitmbs-syllabus.pages.dev/), [MLP notes](https://mlp-summary.pages.dev/#syllabus), [TDS summary](https://tds-summary.pages.dev/), [TDS manual](https://tds-manual.vercel.app/) |
 
 ---
 

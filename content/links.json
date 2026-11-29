@@ -188,5 +188,65 @@
     "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
     "file": "sites/ai-smps/practice-assignments/week-8.html",
     "external": true
+  },
+  {
+    "id": "iitmbs-ds-syllabus",
+    "title": "IITM BS Data Science Syllabus",
+    "summary": "Syllabus for the IITM BS Data Science course. Opens in a new tab.",
+    "tags": [
+      "data-science",
+      "syllabus"
+    ],
+    "color": "blue",
+    "order": 1,
+    "folder": "data-science-iitm-bs",
+    "url": "https://iitmbs-syllabus.pages.dev/",
+    "external": true
+  },
+  {
+    "id": "mlp-summary",
+    "title": "Machine Learning Practice (MLP) Notes",
+    "summary": "Summary notes for the Machine Learning Practice course. Opens in a new tab.",
+    "tags": [
+      "data-science",
+      "machine-learning",
+      "mlp"
+    ],
+    "color": "green",
+    "order": 2,
+    "folder": "data-science-iitm-bs",
+    "url": "https://mlp-summary.pages.dev/#syllabus",
+    "external": true
+  },
+  {
+    "id": "tds-summary",
+    "title": "Tools in Data Science (TDS) Summary",
+    "summary": "Summary notes for the Tools in Data Science course. Opens in a new tab.",
+    "tags": [
+      "data-science",
+      "tds",
+      "tools"
+    ],
+    "color": "yellow",
+    "order": 3,
+    "folder": "data-science-iitm-bs",
+    "url": "https://tds-summary.pages.dev/",
+    "external": true
+  },
+  {
+    "id": "tds-manual",
+    "title": "Tools in Data Science (TDS) Beginner's Manual",
+    "summary": "A manual for beginners in Tools in Data Science. Opens in a new tab.",
+    "tags": [
+      "data-science",
+      "tds",
+      "tools",
+      "guide"
+    ],
+    "color": "red",
+    "order": 4,
+    "folder": "data-science-iitm-bs",
+    "url": "https://tds-manual.vercel.app/",
+    "external": true
   }
 ]

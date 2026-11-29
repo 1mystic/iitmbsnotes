@@ -1,4 +1,4 @@
-# Contributing to Deep Learning Notes
+# Contributing to iitmbsnotes
 
 Thank you for helping make these notes clearer, more accurate and more useful. Contributions should improve the
 learning experience: add a careful explanation, repair an error, include a worked example or make the site easier to

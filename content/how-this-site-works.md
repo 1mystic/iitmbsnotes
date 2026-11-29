@@ -9,7 +9,7 @@ order: 0
 # How this site works
 
 This page doubles as a test sheet: if everything below renders, your setup is healthy.
-To contribute notes or improvements, visit the [contribution guide on GitHub](https://github.com/1mystic/Deep-Learning-Notes/contribute.md).
+To contribute notes or improvements, visit the [contribution guide on GitHub](https://github.com/1mystic/iitmbsnotes/blob/main/contribute.md).
 
 ## Adding a note
 

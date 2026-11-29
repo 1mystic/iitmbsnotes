@@ -273,7 +273,7 @@ function homeHtml() {
   ].sort((a, b) => (a.order - b.order) || String(a.title).localeCompare(String(b.title)));
   const pending = notes.some((n) => n.pending);
   const folders = (CFG.collections || []).length;
-  const booksStrip = `<a class="books-strip" data-c="yellow" href="https://github.com/1mystic/Deep-Learning-Notes/tree/main/books" target="_blank" rel="noopener noreferrer">
+  const booksStrip = `<a class="books-strip" data-c="yellow" href="https://github.com/1mystic/iitmbsnotes/tree/main/books" target="_blank" rel="noopener noreferrer">
     <span class="tile tile-sm">${icon('book')}</span>
     <span class="books-text"><strong>Reference bookshelf</strong><span>Extra deep-learning textbooks, cheat-sheets and overviews collected in the repo's <code>books/</code> folder.</span></span>
     <span class="books-cta">Browse books ${icon('enter')}</span>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T07:10:14.154Z",
+  "generated": "2026-11-29T07:18:59.055Z",
   "notes": [
     {
       "id": "smps-week-0-prep-guide",
@@ -61,7 +61,7 @@
       "color": "yellow",
       "order": 0,
       "folder": "",
-      "updated": "2026-11-20T14:02:01.127Z",
+      "updated": "2026-11-29T07:18:58.559Z",
       "words": 497,
       "minutes": 2,
       "sections": 9,
@@ -72,7 +72,7 @@
         "Callouts, tasks and code",
         "Using the reader"
       ],
-      "v": "d5f6651f"
+      "v": "ec33f7fc"
     },
     {
       "id": "smps-weeks-1-4-guidebook",
@@ -168,6 +168,26 @@
       "outline": [],
       "external": true,
       "v": "e052e651"
+    },
+    {
+      "id": "iitmbs-ds-syllabus",
+      "file": "https://iitmbs-syllabus.pages.dev/",
+      "title": "IITM BS Data Science Syllabus",
+      "summary": "Syllabus for the IITM BS Data Science course. Opens in a new tab.",
+      "tags": [
+        "data-science",
+        "syllabus"
+      ],
+      "color": "blue",
+      "order": 1,
+      "folder": "data-science-iitm-bs",
+      "updated": "",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "445a84c8"
     },
     {
       "id": "tsp-hamiltonian-cycles",
@@ -315,6 +335,27 @@
       "v": "bd9b817e"
     },
     {
+      "id": "mlp-summary",
+      "file": "https://mlp-summary.pages.dev/#syllabus",
+      "title": "Machine Learning Practice (MLP) Notes",
+      "summary": "Summary notes for the Machine Learning Practice course. Opens in a new tab.",
+      "tags": [
+        "data-science",
+        "machine-learning",
+        "mlp"
+      ],
+      "color": "green",
+      "order": 2,
+      "folder": "data-science-iitm-bs",
+      "updated": "",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "41654f66"
+    },
+    {
       "id": "smps-week-2",
       "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-2.md",
       "title": "Week 2 (General Search Algorithms)",
@@ -389,6 +430,27 @@
       "v": "5709243a"
     },
     {
+      "id": "tds-summary",
+      "file": "https://tds-summary.pages.dev/",
+      "title": "Tools in Data Science (TDS) Summary",
+      "summary": "Summary notes for the Tools in Data Science course. Opens in a new tab.",
+      "tags": [
+        "data-science",
+        "tds",
+        "tools"
+      ],
+      "color": "yellow",
+      "order": 3,
+      "folder": "data-science-iitm-bs",
+      "updated": "",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "2da616fa"
+    },
+    {
       "id": "week-3",
       "file": "iitm-bs/weekly-notes/week-3.md",
       "title": "Week 3 (Feedforward Nets, Losses, Backprop)",
@@ -461,6 +523,28 @@
       "outline": [],
       "external": true,
       "v": "01e67e8e"
+    },
+    {
+      "id": "tds-manual",
+      "file": "https://tds-manual.vercel.app/",
+      "title": "Tools in Data Science (TDS) Beginner's Manual",
+      "summary": "A manual for beginners in Tools in Data Science. Opens in a new tab.",
+      "tags": [
+        "data-science",
+        "tds",
+        "tools",
+        "guide"
+      ],
+      "color": "red",
+      "order": 4,
+      "folder": "data-science-iitm-bs",
+      "updated": "",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "654d3b4b"
     },
     {
       "id": "week-4",
