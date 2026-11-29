@@ -1,0 +1,4 @@
+.DS_Store
+
+# local source copies of the pages hosted in sites/ (not published)
+/_originals/

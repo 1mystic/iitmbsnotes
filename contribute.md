@@ -17,7 +17,7 @@ figure or result depends on them. Do not add copyrighted course material unless 
 ## Add a note
 
 1. Create a Markdown file inside `content/`, or inside a collection folder such as
-   `content/iitm-bs/` or `content/granular-dl-concepts/`. Use a descriptive, lowercase filename such as
+   `content/iitm-bs/weekly-notes/` or `content/granular-dl-concepts/`. Use a descriptive, lowercase filename such as
    `gradient-descent-intuition.md`. Files at the root render as standalone cards; files inside a
    collection folder render grouped under that folder's card (which lists each note title).
 2. Add front matter at the very top of the file. All fields are technically optional, but

@@ -11,12 +11,12 @@
     "color": "red",
     "order": 1,
     "folder": "algorithmic-search",
-    "file": "algorithmic-search/tsp-hamiltonian-cycles.html",
+    "file": "content/algorithmic-search/tsp-hamiltonian-cycles.html",
     "external": true
   },
   {
     "id": "ai-search-studio",
-    "title": "AI Search Studio: Visualise Every Algorithm",
+    "title": "More Visual Sites: AI Search Studio",
     "summary": "Interactive studio to run every search algorithm on your own custom graphs and questions. Opens in a new tab.",
     "tags": [
       "ai",
@@ -25,9 +25,168 @@
       "visualisation"
     ],
     "color": "blue",
-    "order": 0,
+    "order": 4,
     "folder": "algorithmic-search/ai-smps-iitm",
     "url": "https://aisearchstudio.pages.dev/",
+    "external": true
+  },
+  {
+    "id": "ai-smps-quiz-2-lesson-lab",
+    "title": "AI SMPS · Quiz 2 Lesson Lab (Weeks 5–8)",
+    "summary": "Interactive Quiz 2 lessons for weeks 5-8 with step-through visuals, a question bank and worked past-paper guides. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "search",
+      "visualisation",
+      "revision"
+    ],
+    "color": "blue",
+    "order": 0,
+    "folder": "algorithmic-search/ai-smps-iitm",
+    "file": "sites/ai-smps/quiz-2-lesson-lab/index.html",
+    "external": true
+  },
+  {
+    "id": "quiz-2-papers-ai-smps",
+    "title": "AI SMPS · Quiz 2 Solved Papers",
+    "summary": "Interactive solved Quiz 2 papers for AI SMPS: 8 terms (2024 to 2026) with hideable answers, worked study guides and A4 print. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "revision"
+    ],
+    "color": "yellow",
+    "order": 3,
+    "folder": "algorithmic-search/ai-smps-iitm",
+    "file": "sites/quiz-2-papers/ai-smps.html",
+    "external": true
+  },
+  {
+    "id": "quiz-2-papers-deep-learning",
+    "title": "Deep Learning · Quiz 2 Solved Papers",
+    "summary": "Interactive solved Quiz 2 papers for Deep Learning: 8 terms (2024 to 2026) with hideable answers, worked study guides and A4 print. Opens in a new tab.",
+    "tags": [
+      "deep-learning",
+      "quiz-2",
+      "revision"
+    ],
+    "color": "yellow",
+    "order": 2,
+    "folder": "iitm-bs",
+    "file": "sites/quiz-2-papers/deep-learning.html",
+    "external": true
+  },
+  {
+    "id": "ai-smps-quiz-1-cheat-sheet",
+    "title": "AI SMPS · Quiz 1 Cheat Sheet (Weeks 1–4)",
+    "summary": "Print-ready A4 cheat sheet for Quiz 1: formulas, traces, traps and insights for weeks 1-4. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-1",
+      "revision"
+    ],
+    "color": "yellow",
+    "order": 2,
+    "folder": "algorithmic-search/ai-smps-iitm",
+    "file": "sites/ai-smps/quiz-1-cheat-sheet.html",
+    "external": true
+  },
+  {
+    "id": "dl-quiz-2-cheat-sheet",
+    "title": "Deep Learning · Quiz 2 Cheat Sheet (Weeks 5–8)",
+    "summary": "Everything for Quiz 2 in one print-ready sheet: formulas, traces, exam traps, past-paper variants, a self-test, and drawn convolution and backprop. Opens in a new tab.",
+    "tags": [
+      "deep-learning",
+      "quiz-2",
+      "revision"
+    ],
+    "color": "yellow",
+    "order": 1,
+    "folder": "iitm-bs",
+    "file": "sites/deep-learning/quiz-2-cheat-sheet.html",
+    "external": true
+  },
+  {
+    "id": "ai-smps-quiz-2-cheat-sheet",
+    "title": "AI SMPS · Quiz 2 Cheat Sheet (Weeks 5–8)",
+    "summary": "12-page A4 PDF: optimal paths, space-saving search, game playing and planning, with bounds, samples and exam procedures. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "revision"
+    ],
+    "color": "yellow",
+    "order": 1,
+    "folder": "algorithmic-search/ai-smps-iitm",
+    "file": "sites/ai-smps/quiz-2-cheat-sheet.pdf",
+    "external": true
+  },
+  {
+    "id": "ai-smps-pa-week-5",
+    "title": "Week 5 Practice Assignments (A* and TSP Branch & Bound)",
+    "summary": "A* map search and TSP branch and bound: 40 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "practice"
+    ],
+    "color": "red",
+    "order": 5,
+    "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+    "file": "sites/ai-smps/practice-assignments/week-5.html",
+    "external": true
+  },
+  {
+    "id": "ai-smps-pa-week-6",
+    "title": "Week 6 Practice Assignments (WA*, SMGS and Beam Search)",
+    "summary": "Weighted A*, sparse-memory graph search and beam search: 30 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "practice"
+    ],
+    "color": "red",
+    "order": 6,
+    "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+    "file": "sites/ai-smps/practice-assignments/week-6.html",
+    "external": true
+  },
+  {
+    "id": "ai-smps-pa-week-7",
+    "title": "Week 7 Practice Assignments (Game Trees and SSS*)",
+    "summary": "Game-tree search on a 4-ply tree: 7 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "practice"
+    ],
+    "color": "red",
+    "order": 7,
+    "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+    "file": "sites/ai-smps/practice-assignments/week-7.html",
+    "external": true
+  },
+  {
+    "id": "ai-smps-pa-week-8",
+    "title": "Week 8 Practice Assignments (Planning: FSSP, BSSP, GSP and PSP)",
+    "summary": "Forward and backward state space, goal stack and plan space planning, with full solutions, inferences and points to remember. Opens in a new tab.",
+    "tags": [
+      "ai",
+      "smps",
+      "quiz-2",
+      "practice"
+    ],
+    "color": "red",
+    "order": 8,
+    "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+    "file": "sites/ai-smps/practice-assignments/week-8.html",
     "external": true
   }
 ]

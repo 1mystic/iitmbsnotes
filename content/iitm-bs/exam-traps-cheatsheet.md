@@ -1,5 +1,5 @@
 ---
-title: Exam traps cheat-sheet
+title: Deep Learning · Quiz 1 Exam Traps Cheat Sheet (Weeks 1–4)
 summary: Quiz 1 (Weeks 1–4) in one page: the slips that cost marks, key formulas, true/false verdicts, question variants from past papers, numbers to know and a 20-question self-test.
 tags: [deep-learning, quiz-1, revision]
 color: red

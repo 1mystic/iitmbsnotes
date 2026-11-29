@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-20T14:35:52.595Z",
+  "generated": "2026-11-29T07:10:14.154Z",
   "notes": [
     {
       "id": "smps-week-0-prep-guide",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-0-prep-guide.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-0-prep-guide.md",
       "title": "Week 0 (Prep Guide: Big-O, DSA, Algorithm Map)",
       "summary": "Zero-to-hero prerequisites: Big-O, stacks, queues, heaps, recursion, graphs, plus the full algorithm tree and LeetCode map.",
       "tags": [
@@ -13,7 +13,7 @@
       ],
       "color": "green",
       "order": -1,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.123Z",
       "words": 3435,
       "minutes": 16,
@@ -28,26 +28,27 @@
       "v": "08aaed02"
     },
     {
-      "id": "ai-search-studio",
-      "file": "https://aisearchstudio.pages.dev/",
-      "title": "AI Search Studio: Visualise Every Algorithm",
-      "summary": "Interactive studio to run every search algorithm on your own custom graphs and questions. Opens in a new tab.",
+      "id": "ai-smps-quiz-2-lesson-lab",
+      "file": "sites/ai-smps/quiz-2-lesson-lab/index.html",
+      "title": "AI SMPS · Quiz 2 Lesson Lab (Weeks 5–8)",
+      "summary": "Interactive Quiz 2 lessons for weeks 5-8 with step-through visuals, a question bank and worked past-paper guides. Opens in a new tab.",
       "tags": [
         "ai",
         "smps",
         "search",
-        "visualisation"
+        "visualisation",
+        "revision"
       ],
       "color": "blue",
       "order": 0,
       "folder": "algorithmic-search/ai-smps-iitm",
-      "updated": "",
+      "updated": "2026-11-29T06:44:00.904Z",
       "words": 0,
       "minutes": 0,
       "sections": 0,
       "outline": [],
       "external": true,
-      "v": "01e67e8e"
+      "v": "fda972da"
     },
     {
       "id": "how-this-site-works",
@@ -75,7 +76,7 @@
     },
     {
       "id": "smps-weeks-1-4-guidebook",
-      "file": "algorithmic-search/ai-smps-iitm/smps-weeks-1-4-guidebook.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-weeks-1-4-guidebook.md",
       "title": "Weeks 1-4 Guidebook (Beginner to Exam)",
       "summary": "Start-here companion: foundations to exam-ready patterns for weeks 1-4.",
       "tags": [
@@ -86,7 +87,7 @@
       ],
       "color": "green",
       "order": 0,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.127Z",
       "words": 8064,
       "minutes": 37,
@@ -99,6 +100,28 @@
         "A4 · Reading the Course Pseudocode"
       ],
       "v": "2208c7b0"
+    },
+    {
+      "id": "ai-smps-quiz-2-cheat-sheet",
+      "file": "sites/ai-smps/quiz-2-cheat-sheet.pdf",
+      "title": "AI SMPS · Quiz 2 Cheat Sheet (Weeks 5–8)",
+      "summary": "12-page A4 PDF: optimal paths, space-saving search, game playing and planning, with bounds, samples and exam procedures. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "revision"
+      ],
+      "color": "yellow",
+      "order": 1,
+      "folder": "algorithmic-search/ai-smps-iitm",
+      "updated": "2026-11-29T07:00:52.257Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "72483fe4"
     },
     {
       "id": "backpropagation-and-optimisation",
@@ -126,8 +149,29 @@
       "v": "d9c0e2fa"
     },
     {
+      "id": "dl-quiz-2-cheat-sheet",
+      "file": "sites/deep-learning/quiz-2-cheat-sheet.html",
+      "title": "Deep Learning · Quiz 2 Cheat Sheet (Weeks 5–8)",
+      "summary": "Everything for Quiz 2 in one print-ready sheet: formulas, traces, exam traps, past-paper variants, a self-test, and drawn convolution and backprop. Opens in a new tab.",
+      "tags": [
+        "deep-learning",
+        "quiz-2",
+        "revision"
+      ],
+      "color": "yellow",
+      "order": 1,
+      "folder": "iitm-bs",
+      "updated": "2026-11-29T07:09:42.409Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "e052e651"
+    },
+    {
       "id": "tsp-hamiltonian-cycles",
-      "file": "algorithmic-search/tsp-hamiltonian-cycles.html",
+      "file": "content/algorithmic-search/tsp-hamiltonian-cycles.html",
       "title": "TSP, Animated: Hamiltonian Cycles to Research-Grade Solvers",
       "summary": "Interactive visual walkthrough from Hamiltonian cycles to modern TSP solvers. Opens as a standalone page in a new tab.",
       "tags": [
@@ -138,17 +182,17 @@
       "color": "red",
       "order": 1,
       "folder": "algorithmic-search",
-      "updated": "2026-11-20T14:02:01.051Z",
+      "updated": "2026-11-29T07:10:13.973Z",
       "words": 0,
       "minutes": 0,
       "sections": 0,
       "outline": [],
       "external": true,
-      "v": "7823440a"
+      "v": "2c25b873"
     },
     {
       "id": "smps-week-1",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-1.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-1.md",
       "title": "Week 1 (Classical AI, State Spaces)",
       "summary": "Course setup: what AI is, the classical view, and problems framed as state spaces.",
       "tags": [
@@ -158,7 +202,7 @@
       ],
       "color": "blue",
       "order": 1,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.124Z",
       "words": 13072,
       "minutes": 59,
@@ -174,7 +218,7 @@
     },
     {
       "id": "week-1",
-      "file": "iitm-bs/week-1.md",
+      "file": "iitm-bs/weekly-notes/week-1.md",
       "title": "Week 1 (Neurons, Perceptron, PLA)",
       "summary": "Week 1 from first principles: MP neuron, perceptrons, Boolean functions, PLA derivation, convergence proof and exam toolkit.",
       "tags": [
@@ -184,8 +228,8 @@
       ],
       "color": "blue",
       "order": 1,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:08.505Z",
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:53:19.400Z",
       "words": 7451,
       "minutes": 34,
       "sections": 58,
@@ -196,7 +240,29 @@
         "1.2 From biological to artificial neuron",
         "1.3 Boolean functions from first principles"
       ],
-      "v": "e866e142"
+      "v": "7a30149a"
+    },
+    {
+      "id": "ai-smps-quiz-1-cheat-sheet",
+      "file": "sites/ai-smps/quiz-1-cheat-sheet.html",
+      "title": "AI SMPS · Quiz 1 Cheat Sheet (Weeks 1–4)",
+      "summary": "Print-ready A4 cheat sheet for Quiz 1: formulas, traces, traps and insights for weeks 1-4. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-1",
+        "revision"
+      ],
+      "color": "yellow",
+      "order": 2,
+      "folder": "algorithmic-search/ai-smps-iitm",
+      "updated": "2026-11-29T06:53:38.527Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "f13125d4"
     },
     {
       "id": "backprop-formula-sheet",
@@ -214,7 +280,7 @@
       "color": "green",
       "order": 2,
       "folder": "granular-dl-concepts",
-      "updated": "2026-11-20T14:02:01.127Z",
+      "updated": "2026-11-29T06:59:32.167Z",
       "words": 2176,
       "minutes": 10,
       "sections": 20,
@@ -225,11 +291,32 @@
         "4. Case B: sigmoid outputs with ½ squared error (target y=(1,0))",
         "5. Case C: regression, linear single output, ½ squared error (target y=2)"
       ],
-      "v": "2ca7ef62"
+      "v": "b9e4e3ed"
+    },
+    {
+      "id": "quiz-2-papers-deep-learning",
+      "file": "sites/quiz-2-papers/deep-learning.html",
+      "title": "Deep Learning · Quiz 2 Solved Papers",
+      "summary": "Interactive solved Quiz 2 papers for Deep Learning: 8 terms (2024 to 2026) with hideable answers, worked study guides and A4 print. Opens in a new tab.",
+      "tags": [
+        "deep-learning",
+        "quiz-2",
+        "revision"
+      ],
+      "color": "yellow",
+      "order": 2,
+      "folder": "iitm-bs",
+      "updated": "2026-11-29T06:51:15.532Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "bd9b817e"
     },
     {
       "id": "smps-week-2",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-2.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-2.md",
       "title": "Week 2 (General Search Algorithms)",
       "summary": "MoveGen, GoalTest and the general search architecture: which state to inspect next.",
       "tags": [
@@ -239,7 +326,7 @@
       ],
       "color": "blue",
       "order": 2,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.124Z",
       "words": 10334,
       "minutes": 47,
@@ -255,7 +342,7 @@
     },
     {
       "id": "week-2",
-      "file": "iitm-bs/week-2.md",
+      "file": "iitm-bs/weekly-notes/week-2.md",
       "title": "Week 2 (MLPs, Sigmoid, Gradient Descent)",
       "summary": "Week 2 from first principles: sigmoid neurons, MLPs, representation power and gradient descent with worked examples.",
       "tags": [
@@ -265,7 +352,7 @@
       ],
       "color": "blue",
       "order": 2,
-      "folder": "iitm-bs",
+      "folder": "iitm-bs/weekly-notes",
       "updated": "2026-11-20T14:02:01.128Z",
       "words": 2602,
       "minutes": 12,
@@ -280,8 +367,30 @@
       "v": "2f9cdf3e"
     },
     {
+      "id": "quiz-2-papers-ai-smps",
+      "file": "sites/quiz-2-papers/ai-smps.html",
+      "title": "AI SMPS · Quiz 2 Solved Papers",
+      "summary": "Interactive solved Quiz 2 papers for AI SMPS: 8 terms (2024 to 2026) with hideable answers, worked study guides and A4 print. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "revision"
+      ],
+      "color": "yellow",
+      "order": 3,
+      "folder": "algorithmic-search/ai-smps-iitm",
+      "updated": "2026-11-29T06:51:15.532Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "5709243a"
+    },
+    {
       "id": "week-3",
-      "file": "iitm-bs/week-3.md",
+      "file": "iitm-bs/weekly-notes/week-3.md",
       "title": "Week 3 (Feedforward Nets, Losses, Backprop)",
       "summary": "Week 3 from first principles: feedforward networks, output functions and losses, backpropagation with shapes and derivations.",
       "tags": [
@@ -291,8 +400,8 @@
       ],
       "color": "blue",
       "order": 3,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:02:01.128Z",
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-22T06:47:09.000Z",
       "words": 7114,
       "minutes": 32,
       "sections": 45,
@@ -303,11 +412,11 @@
         "3.2 Learning the parameters (intuition)",
         "3.3 Output functions and loss functions"
       ],
-      "v": "dfdbf5b6"
+      "v": "af984c82"
     },
     {
       "id": "smps-week-3",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-3.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-3.md",
       "title": "Week 3 (Heuristic Search, Hill Climbing)",
       "summary": "Heuristic search from first principles: landscapes, gravity intuition, hill climbing.",
       "tags": [
@@ -317,7 +426,7 @@
       ],
       "color": "blue",
       "order": 3,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.125Z",
       "words": 10709,
       "minutes": 49,
@@ -332,8 +441,30 @@
       "v": "77321311"
     },
     {
+      "id": "ai-search-studio",
+      "file": "https://aisearchstudio.pages.dev/",
+      "title": "More Visual Sites: AI Search Studio",
+      "summary": "Interactive studio to run every search algorithm on your own custom graphs and questions. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "search",
+        "visualisation"
+      ],
+      "color": "blue",
+      "order": 4,
+      "folder": "algorithmic-search/ai-smps-iitm",
+      "updated": "",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "01e67e8e"
+    },
+    {
       "id": "week-4",
-      "file": "iitm-bs/week-4.md",
+      "file": "iitm-bs/weekly-notes/week-4.md",
       "title": "Week 4 (GD Variants: Momentum, NAG, Stochastic & Mini-batch GD)",
       "summary": "Week 4 from first principles: an exact analysis of GD on a quadratic, momentum, Nesterov accelerated gradient, stochastic and mini-batch gradient descent, and choosing the learning rate. Adaptive methods and schedules continue in Week 5.",
       "tags": [
@@ -343,8 +474,8 @@
       ],
       "color": "blue",
       "order": 4,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:52.214Z",
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:54:56.548Z",
       "words": 3923,
       "minutes": 18,
       "sections": 25,
@@ -355,11 +486,11 @@
         "4.2 Momentum-based gradient descent",
         "4.3 Nesterov Accelerated Gradient (NAG)"
       ],
-      "v": "b258f6e8"
+      "v": "2421b9a8"
     },
     {
       "id": "smps-week-4",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-4.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-4.md",
       "title": "Week 4 (Iterated Hill Climbing)",
       "summary": "Escaping local optima: iterated hill climbing, algorithm and why restarts help.",
       "tags": [
@@ -369,7 +500,7 @@
       ],
       "color": "blue",
       "order": 4,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.125Z",
       "words": 6659,
       "minutes": 30,
@@ -386,7 +517,7 @@
     {
       "id": "exam-traps-cheatsheet",
       "file": "iitm-bs/exam-traps-cheatsheet.md",
-      "title": "Exam traps cheat-sheet",
+      "title": "Deep Learning · Quiz 1 Exam Traps Cheat Sheet (Weeks 1–4)",
       "summary": "Quiz 1 (Weeks 1–4) in one page: the slips that cost marks, key formulas, true/false verdicts, question variants from past papers, numbers to know and a 20-question self-test.",
       "tags": [
         "deep-learning",
@@ -396,7 +527,7 @@
       "color": "red",
       "order": 5,
       "folder": "iitm-bs",
-      "updated": "2026-11-20T14:02:01.128Z",
+      "updated": "2026-11-29T07:00:52.389Z",
       "words": 5643,
       "minutes": 26,
       "sections": 30,
@@ -407,11 +538,11 @@
         "Week 3: feedforward nets, losses, backpropagation",
         "Week 4: optimisers, batching, schedules"
       ],
-      "v": "c0ef6ee3"
+      "v": "557cc16e"
     },
     {
       "id": "smps-week-5",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-5.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-5.md",
       "title": "Week 5 (A*, Branch & Bound, Admissibility)",
       "summary": "Optimal paths: A* search, branch and bound, and what admissibility guarantees.",
       "tags": [
@@ -421,7 +552,7 @@
       ],
       "color": "blue",
       "order": 5,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.125Z",
       "words": 5208,
       "minutes": 24,
@@ -437,7 +568,7 @@
     },
     {
       "id": "week-5",
-      "file": "iitm-bs/week-5.md",
+      "file": "iitm-bs/weekly-notes/week-5.md",
       "title": "Week 5 (Adaptive Learning Rates: AdaGrad, RMSProp, AdaDelta, Adam, AdaMax, MaxProp, NAdam, LR Schemes)",
       "summary": "Week 5 from first principles: why one global learning rate fails, AdaGrad, RMSProp, AdaDelta, Adam and bias correction, AdaMax and MaxProp (the L∞ family), NAdam, and every learning-rate scheme (decay, warm-up, cyclical, cosine restarts, line search) with exam traces.",
       "tags": [
@@ -447,9 +578,9 @@
       ],
       "color": "blue",
       "order": 5,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:52.217Z",
-      "words": 9438,
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:53:19.399Z",
+      "words": 9403,
       "minutes": 43,
       "sections": 48,
       "outline": [
@@ -459,11 +590,33 @@
         "5.2 AdaGrad",
         "5.3 RMSProp"
       ],
-      "v": "5b8f9775"
+      "v": "ec4efa24"
+    },
+    {
+      "id": "ai-smps-pa-week-5",
+      "file": "sites/ai-smps/practice-assignments/week-5.html",
+      "title": "Week 5 Practice Assignments (A* and TSP Branch & Bound)",
+      "summary": "A* map search and TSP branch and bound: 40 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "practice"
+      ],
+      "color": "red",
+      "order": 5,
+      "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+      "updated": "2026-11-29T07:02:22.706Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "d712f100"
     },
     {
       "id": "smps-week-5-finding-optimal-paths",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-5-finding-optimal-paths.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-5-finding-optimal-paths.md",
       "title": "Week 5 (Finding Optimal Paths: Lecture Notes)",
       "summary": "Condensed lecture notes: brute force, branch and bound for state space and TSP, Dijkstra, A*, admissibility, informed heuristics and weighted A*.",
       "tags": [
@@ -473,7 +626,7 @@
       ],
       "color": "blue",
       "order": 5.5,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.125Z",
       "words": 7382,
       "minutes": 34,
@@ -489,7 +642,7 @@
     },
     {
       "id": "smps-week-6",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-6.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-6.md",
       "title": "Week 6 (Advanced A* Variants)",
       "summary": "Weighted A*, space-saving variants, monotone condition, alignment and OPEN/CLOSED pruning.",
       "tags": [
@@ -499,7 +652,7 @@
       ],
       "color": "blue",
       "order": 6,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.126Z",
       "words": 9556,
       "minutes": 43,
@@ -515,7 +668,7 @@
     },
     {
       "id": "week-6",
-      "file": "iitm-bs/week-6.md",
+      "file": "iitm-bs/weekly-notes/week-6.md",
       "title": "Week 6 (Regularization: Bias-Variance, Train vs Test Error, L2, Augmentation, Noise, Early Stopping, Ensembles, Dropout)",
       "summary": "Week 6 from first principles in lesson order: bias and variance, training vs test error, estimating the true error from test data, true error vs model complexity (Stein's lemma), L2 (and L1), augmentation and parameter sharing, noise at inputs and outputs, early stopping, ensembles and dropout, with past-paper traces.",
       "tags": [
@@ -525,10 +678,10 @@
       ],
       "color": "blue",
       "order": 6,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:52.351Z",
-      "words": 8040,
-      "minutes": 37,
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:53:19.400Z",
+      "words": 8011,
+      "minutes": 36,
       "sections": 60,
       "outline": [
         "Contents",
@@ -537,11 +690,33 @@
         "6.2 Training error vs test error",
         "6.3 Estimate error from test data"
       ],
-      "v": "5b8d2c22"
+      "v": "57b7e745"
+    },
+    {
+      "id": "ai-smps-pa-week-6",
+      "file": "sites/ai-smps/practice-assignments/week-6.html",
+      "title": "Week 6 Practice Assignments (WA*, SMGS and Beam Search)",
+      "summary": "Weighted A*, sparse-memory graph search and beam search: 30 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "practice"
+      ],
+      "color": "red",
+      "order": 6,
+      "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+      "updated": "2026-11-29T07:02:22.710Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "cbbae9ac"
     },
     {
       "id": "smps-week-6-space-saving-a-star",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-6-space-saving-a-star.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-6-space-saving-a-star.md",
       "title": "Week 6 (Monotone Condition, Space-Saving A*: Lecture Notes)",
       "summary": "Condensed lecture notes: monotone condition, IDA*, RBFS, sequence alignment, pruning CLOSED and OPEN, beam stack search.",
       "tags": [
@@ -551,7 +726,7 @@
       ],
       "color": "blue",
       "order": 6.5,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.125Z",
       "words": 4668,
       "minutes": 21,
@@ -567,7 +742,7 @@
     },
     {
       "id": "week-7",
-      "file": "iitm-bs/week-7.md",
+      "file": "iitm-bs/weekly-notes/week-7.md",
       "title": "Week 7 (Deep Learning Revival, Pre-training, Optimization vs Regularization, Activations, Maxout, GELU and SiLU)",
       "summary": "Week 7 from first principles in lesson order: why deep networks were hard to train and the 2006 revival, greedy layer-wise unsupervised pre-training, whether pre-training is optimisation or regularisation, better activation functions, maxout, and GELU to SiLU, with past-paper traces. Initialization and batch norm are in the Week 7 supplementary sheet.",
       "tags": [
@@ -577,10 +752,10 @@
       ],
       "color": "blue",
       "order": 7,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:52.400Z",
-      "words": 8471,
-      "minutes": 39,
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:53:19.395Z",
+      "words": 8429,
+      "minutes": 38,
       "sections": 50,
       "outline": [
         "Contents",
@@ -589,11 +764,11 @@
         "7.2 Unsupervised pre-training (greedy layer-wise)",
         "7.3 Optimization or regularization?"
       ],
-      "v": "fb067a46"
+      "v": "e252fb0c"
     },
     {
       "id": "smps-week-7-game-playing",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-7-game-playing.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-7-game-playing.md",
       "title": "Week 7 (Game Playing, Minimax, Alpha-Beta)",
       "summary": "Game theory basics, game trees, strategies, k-ply lookahead and evaluation functions, Minimax, Alpha-Beta, SSS* and the horizon effect.",
       "tags": [
@@ -603,7 +778,7 @@
       ],
       "color": "blue",
       "order": 7,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.126Z",
       "words": 4659,
       "minutes": 21,
@@ -618,8 +793,30 @@
       "v": "d96e16ba"
     },
     {
+      "id": "ai-smps-pa-week-7",
+      "file": "sites/ai-smps/practice-assignments/week-7.html",
+      "title": "Week 7 Practice Assignments (Game Trees and SSS*)",
+      "summary": "Game-tree search on a 4-ply tree: 7 questions, with full solutions, inferences and points to remember. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "practice"
+      ],
+      "color": "red",
+      "order": 7,
+      "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+      "updated": "2026-11-29T07:02:22.710Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "0e882378"
+    },
+    {
       "id": "supplementary-week-7-init-batchnorm",
-      "file": "iitm-bs/supplementary-week-7-init-batchnorm.md",
+      "file": "iitm-bs/weekly-notes/supplementary-week-7-init-batchnorm.md",
       "title": "Week 7 Supplementary: Weight Initialization and Batch Normalization",
       "summary": "Supplementary sheet, kept between Week 7 and Week 8. Zero-init symmetry, how weight variance scales the signal, Xavier and He initialization, and batch normalization (transform, test-time running averages, why it helps), with worked examples. Moved unchanged from the old Week 7 notes; not in the Week 7 lesson plan.",
       "tags": [
@@ -629,7 +826,7 @@
       ],
       "color": "yellow",
       "order": 7.5,
-      "folder": "iitm-bs",
+      "folder": "iitm-bs/weekly-notes",
       "updated": "2026-11-20T14:35:52.402Z",
       "words": 1337,
       "minutes": 6,
@@ -644,7 +841,7 @@
     },
     {
       "id": "smps-week-8",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-8.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-8.md",
       "title": "Week 8 (Automated Planning, STRIPS)",
       "summary": "Planning vs configuration problems: STRIPS, state-space, goal-stack and plan-space planning.",
       "tags": [
@@ -654,7 +851,7 @@
       ],
       "color": "blue",
       "order": 8,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.126Z",
       "words": 10056,
       "minutes": 46,
@@ -670,7 +867,7 @@
     },
     {
       "id": "week-8",
-      "file": "iitm-bs/week-8.md",
+      "file": "iitm-bs/weekly-notes/week-8.md",
       "title": "Week 8 (CNNs: Convolution, Sizes, LeNet to ResNet, Visualising and Fooling CNNs)",
       "summary": "Week 8 from first principles in lesson order: why CNNs, the convolution operation, output-size arithmetic, sparse connectivity and weight sharing, pooling and backprop, ImageNet architectures (LeNet, AlexNet, ZF-Net, VGG, GoogLeNet, ResNet), then looking inside a CNN (patches, filters, occlusion, saliency, guided backprop, optimising images, inversion, Deep Dream, Deep Art) and fooling it.",
       "tags": [
@@ -680,9 +877,9 @@
       ],
       "color": "blue",
       "order": 8,
-      "folder": "iitm-bs",
-      "updated": "2026-11-20T14:35:52.418Z",
-      "words": 13499,
+      "folder": "iitm-bs/weekly-notes",
+      "updated": "2026-11-29T06:53:19.397Z",
+      "words": 13464,
       "minutes": 61,
       "sections": 78,
       "outline": [
@@ -692,11 +889,33 @@
         "8.2 The convolution operation",
         "8.3 Relation between input size, output size and filter size (padding, stride)"
       ],
-      "v": "db7b0dc5"
+      "v": "d9bede7f"
+    },
+    {
+      "id": "ai-smps-pa-week-8",
+      "file": "sites/ai-smps/practice-assignments/week-8.html",
+      "title": "Week 8 Practice Assignments (Planning: FSSP, BSSP, GSP and PSP)",
+      "summary": "Forward and backward state space, goal stack and plan space planning, with full solutions, inferences and points to remember. Opens in a new tab.",
+      "tags": [
+        "ai",
+        "smps",
+        "quiz-2",
+        "practice"
+      ],
+      "color": "red",
+      "order": 8,
+      "folder": "algorithmic-search/ai-smps-iitm/practice-assignments",
+      "updated": "2026-11-29T07:02:22.718Z",
+      "words": 0,
+      "minutes": 0,
+      "sections": 0,
+      "outline": [],
+      "external": true,
+      "v": "a85b0af4"
     },
     {
       "id": "supplementary-word-representations",
-      "file": "iitm-bs/supplementary-word-representations.md",
+      "file": "iitm-bs/weekly-notes/supplementary-word-representations.md",
       "title": "Supplementary: Word Representations (one-hot, PPMI, SVD, CBOW, Skip-gram, GloVe)",
       "summary": "Supplementary sheet, kept between Week 8 and Week 9. Word vectors from first principles (co-occurrence, PMI and PPMI, SVD, CBOW, skip-gram, negative sampling, hierarchical softmax, GloVe) with worked examples. Not part of the Week 4–9 lesson plans; moved here unchanged from the old Week 8 notes.",
       "tags": [
@@ -706,7 +925,7 @@
       ],
       "color": "yellow",
       "order": 8.5,
-      "folder": "iitm-bs",
+      "folder": "iitm-bs/weekly-notes",
       "updated": "2026-11-20T14:35:52.419Z",
       "words": 2343,
       "minutes": 11,
@@ -722,7 +941,7 @@
     },
     {
       "id": "smps-week-8-automated-planning",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-8-automated-planning.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-8-automated-planning.md",
       "title": "Week 8 (Automated Planning: Lecture Notes)",
       "summary": "Condensed lecture notes: STRIPS and PDDL, blocks world, forward and backward planning, goal stack, Sussman anomaly, plan space planning, Graphplan.",
       "tags": [
@@ -732,7 +951,7 @@
       ],
       "color": "blue",
       "order": 8.5,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.126Z",
       "words": 4307,
       "minutes": 20,
@@ -748,7 +967,7 @@
     },
     {
       "id": "week-9",
-      "file": "iitm-bs/week-9.md",
+      "file": "iitm-bs/weekly-notes/week-9.md",
       "title": "Week 9 (Autoencoders, PCA link, Regularised AEs)",
       "summary": "Week 9 from first principles: autoencoders, their exact link to PCA, and the regularised family (weight decay, tied weights, denoising, sparse, contractive) with worked examples.",
       "tags": [
@@ -758,7 +977,7 @@
       ],
       "color": "blue",
       "order": 9,
-      "folder": "iitm-bs",
+      "folder": "iitm-bs/weekly-notes",
       "updated": "2026-11-20T14:35:52.429Z",
       "words": 3985,
       "minutes": 18,
@@ -774,7 +993,7 @@
     },
     {
       "id": "smps-week-9",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-9.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-9.md",
       "title": "Week 9 (Decomposition, Graphplan, AO*)",
       "summary": "Problem decomposition: Graphplan, AO* algorithm, goal trees and logical deduction.",
       "tags": [
@@ -784,7 +1003,7 @@
       ],
       "color": "blue",
       "order": 9,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.126Z",
       "words": 9358,
       "minutes": 43,
@@ -800,7 +1019,7 @@
     },
     {
       "id": "smps-week-10",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-10.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-10.md",
       "title": "Week 10 (Rule-Based Systems, Rete)",
       "summary": "Rule-based expert systems: match-resolve-execute, conflict resolution and Rete.",
       "tags": [
@@ -810,7 +1029,7 @@
       ],
       "color": "blue",
       "order": 10,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.124Z",
       "words": 6991,
       "minutes": 32,
@@ -826,7 +1045,7 @@
     },
     {
       "id": "smps-week-11",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-11.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-11.md",
       "title": "Week 11 (CSPs, Arc Consistency)",
       "summary": "Constraint satisfaction: constraint processing, arc consistency, propagation and lookahead.",
       "tags": [
@@ -836,7 +1055,7 @@
       ],
       "color": "blue",
       "order": 11,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.124Z",
       "words": 10380,
       "minutes": 47,
@@ -852,7 +1071,7 @@
     },
     {
       "id": "smps-week-12",
-      "file": "algorithmic-search/ai-smps-iitm/smps-week-12.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-week-12.md",
       "title": "Week 12 (Lookahead Search, Synthesis)",
       "summary": "Final synthesis: lookahead search and the advanced problem-solving view of the course.",
       "tags": [
@@ -862,7 +1081,7 @@
       ],
       "color": "blue",
       "order": 12,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.124Z",
       "words": 7517,
       "minutes": 34,
@@ -878,7 +1097,7 @@
     },
     {
       "id": "smps-weeks-1-4-mock-quiz",
-      "file": "algorithmic-search/ai-smps-iitm/smps-weeks-1-4-mock-quiz.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-weeks-1-4-mock-quiz.md",
       "title": "Weeks 1-4 Mock Quiz + Toy-Problem Reference",
       "summary": "Fresh practice problems plus a toy-problem reference for weeks 1-4.",
       "tags": [
@@ -889,7 +1108,7 @@
       ],
       "color": "red",
       "order": 13,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.127Z",
       "words": 4637,
       "minutes": 21,
@@ -905,7 +1124,7 @@
     },
     {
       "id": "smps-weeks-1-4-workbook",
-      "file": "algorithmic-search/ai-smps-iitm/smps-weeks-1-4-workbook.md",
+      "file": "algorithmic-search/ai-smps-iitm/notes/smps-weeks-1-4-workbook.md",
       "title": "Weeks 1-4 Problem-Solving Workbook",
       "summary": "Mastery and creative problem-solving drills for weeks 1-4.",
       "tags": [
@@ -916,7 +1135,7 @@
       ],
       "color": "yellow",
       "order": 14,
-      "folder": "algorithmic-search/ai-smps-iitm",
+      "folder": "algorithmic-search/ai-smps-iitm/notes",
       "updated": "2026-11-20T14:02:01.127Z",
       "words": 7559,
       "minutes": 34,

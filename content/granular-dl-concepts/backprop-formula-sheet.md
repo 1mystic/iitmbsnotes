@@ -15,7 +15,7 @@ $$
 # Backprop Formula Sheet — every chain, every standard case
 
 > [!NOTE]
-> A companion to [Backpropagation & Optimisation — Derivations](backpropagation-and-optimisation.md). That note derives the rules; this one is the **do-it-fast** version: one index convention, one routine, and one numeric network pushed through every standard output/loss pairing. Week 3 of the course notes ([Week 3](../iitm-bs/week-3.md)) has the full theory.
+> A companion to [Backpropagation & Optimisation — Derivations](backpropagation-and-optimisation.md). That note derives the rules; this one is the **do-it-fast** version: one index convention, one routine, and one numeric network pushed through every standard output/loss pairing. Week 3 of the course notes ([Week 3](../iitm-bs/weekly-notes/week-3.md)) has the full theory.
 
 ## 1. Shortcut: find any $\pd{\Lc}{W_{ijk}}$ in three moves
 

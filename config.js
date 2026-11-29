@@ -17,10 +17,13 @@ window.SITE_CONFIG = {
   // `folder` matches a sub-folder inside content/, or the `folder` of a
   // content/links.json entry (external pages that open in a new tab).
   collections: [
-    { folder: "iitm-bs", title: "Deep Learning IITM BS", summary: "IITM BS course notes: full Weeks 1–9 files, supplementary sheets and the exam-traps cheat-sheet.", color: "blue", order: 1 },
+    { folder: "iitm-bs", title: "Deep Learning IITM BS", summary: "IITM BS course: weekly notes, cheat sheets, exam traps and solved Quiz 2 papers.", color: "blue", order: 1 },
+    { folder: "iitm-bs/weekly-notes", title: "Weekly Notes", summary: "Full Weeks 1–9 lecture notes plus supplementary sheets.", color: "green", order: 1 },
     { folder: "granular-dl-concepts", title: "Granular DL Concepts", summary: "Single-topic deep dives: backpropagation, optimisers and derivations.", color: "green", order: 2 },
     { folder: "algorithmic-search", title: "Algorithmic and Search Problems", summary: "Algorithms and search: interactive visual essays plus the AI SMPS course collection.", color: "red", order: 3 },
-    { folder: "algorithmic-search/ai-smps-iitm", title: "AI: SMPS IITM", summary: "IITM BS AI course — Search Methods for Problem Solving: week-wise notes, guidebook, workbook and mock quiz.", color: "blue", order: 1 }
+    { folder: "algorithmic-search/ai-smps-iitm", title: "AI: SMPS IITM", summary: "IITM BS AI course — Search Methods for Problem Solving: interactive labs, visual sites and the full notes.", color: "blue", order: 1 },
+    { folder: "algorithmic-search/ai-smps-iitm/practice-assignments", title: "Practice Assignments (Weeks 5–8)", summary: "Practice assignment questions with fully worked solutions.", color: "red", order: 2 },
+    { folder: "algorithmic-search/ai-smps-iitm/notes", title: "Notes", summary: "Week-wise notes, prep guide, guidebook, workbook and mock quiz.", color: "green", order: 1 }
   ],
 
   /* ---- look & feel ---- */

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI SMPS · Quiz 2 Lesson Lab (Weeks 5–8)</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div class="top">
+  <button class="btn" id="menu" title="Toggle sidebar (B)">☰</button>
+  <div class="brand" onclick="location.hash='#home'">AI SMPS <span>Lesson Lab</span></div>
+  <input placeholder="Search lessons  ( / )" aria-label="search">
+  <span class="sp"></span>
+  <button class="btn" onclick="App.print()">Print this page</button>
+  <a class="btn" href="#print-all">Print all</a>
+  <button class="btn" id="thm" title="Theme (T)">Theme</button>
+</div>
+<nav class="side"></nav>
+<div id="pnote" class="noprint" style="display:none;position:fixed;top:60px;right:16px;z-index:50;max-width:340px;background:var(--yellowF);border:2px solid var(--yellow);border-radius:10px;padding:10px 12px;font-size:13px">If no print dialog opened, this viewer blocks printing. Open the downloaded copy of this lab (index.html) in your browser and print from there, or use the ready-made A4 PDF of all lessons.</div>
+<main></main>
+<div class="status"><span class="s1">Home</span><span>← → step · Space play · B sidebar · T theme</span></div>
+<script src="js/data.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/core.js"></script>
+<script src="js/topics/w5.js"></script>
+<script src="js/topics/w6.js"></script>
+<script src="js/topics/w7.js"></script>
+<script src="js/topics/w8.js"></script>
+<script src="js/topics/bank.js"></script>
+<script>window.addEventListener("load", () => App.start());</script>
+</body>
+</html>

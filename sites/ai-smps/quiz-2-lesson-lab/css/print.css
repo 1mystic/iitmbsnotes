@@ -1,0 +1,29 @@
+@media print{
+  @page{size:A4;margin:12mm}
+  :root,[data-theme=dark]{--bg:#fff;--panel:#fff;--ink:#111;--mut:#555;--rule:#d5d9e0;--soft:#f4f5f8;--acc:#1f4fa8;
+    --blueF:#eef3fd;--greenF:#edf8f2;--redF:#fdeeec;--yellowF:#fdf7e3;--violetF:#f3effd;--tealF:#ecf8fa;--greyF:#f4f5f7}
+  html,body{height:auto;background:#fff}
+  body{font-size:10.4pt;line-height:1.45}
+  .top,.side,.status,.player,.ctrls,.noprint,.btn{display:none!important}
+  main{position:static;padding:0;overflow:visible}
+  .wrap{max-width:none}
+  .card,.stage{border:1px solid #d5d9e0;box-shadow:none;break-inside:avoid-page}
+  .card{padding:8px 11px;margin:7px 0}
+  .stagebox{min-height:0;padding:6px}
+  .stagebox svg{max-height:300px}
+  .narr{font-size:10pt;min-height:0}
+  h1.tt{font-size:18pt}
+  .flow,.glow{animation:none!important}
+  .topic{break-before:page}
+  .topic:first-child{break-before:auto}
+  table.t,.eq,details.qa,.bank,.inst,.tip,.warn,.note,.exam,.steps>li{break-inside:avoid}
+  details.qa{border:none;margin:3px 0}
+  details.qa>div{display:block!important;border:none;padding:0 0 4px 14px}
+  details.qa summary{padding:2px 0}
+  .reveal .ans{filter:none!important}
+  .walk{display:block}
+  .walk ol{margin:4px 0;padding-left:20px;font-size:9.6pt}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666}
+  .hero{background:#f4f6fb}
+  .cover{break-after:page;padding-top:60mm;text-align:center}
+}

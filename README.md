@@ -24,6 +24,16 @@ Everything below is loaded lazily, only when a note actually needs it.
 | **Code** | Syntax highlighting via highlight.js |
 | **Search** | Full-text, indexed off the main thread |
 | **Reading tools** | Table of contents, live annotation, print-to-PDF |
+| **Study resources** | Cheat sheets, solved papers, practice assignments and interactive labs, opened in a new tab |
+
+### 1.1 What's inside
+
+| Collection | Notes | Resources |
+| --- | --- | --- |
+| **Deep Learning IITM BS** | Weekly Notes (Weeks 1–9 + supplementary), Quiz 1 exam traps | Quiz 2 cheat sheet (web + PDF), Quiz 2 solved papers |
+| **AI: SMPS IITM** | Weeks 0–12, guidebook, workbook, mock quiz | Quiz 1 and Quiz 2 cheat sheets, Quiz 2 Lesson Lab, Quiz 2 solved papers, practice assignments (Weeks 5–8), [AI Search Studio](https://aisearchstudio.pages.dev/) |
+| **Granular DL Concepts** | Backpropagation derivations, backprop formula sheet | |
+| **Algorithmic and Search Problems** | Parent of AI: SMPS IITM | TSP visual essay |
 
 ---
 
@@ -61,9 +71,11 @@ python3 -m http.server 8000
 - Clicking a folder card's title, count pill or “view all” opens a **folder page**
   (`#/f/<folder>`) listing every file inside as full cards; the reader's Library link
   returns home. Tag filtering works on both views.
-- Folders nest one level: a subfolder (e.g. `content/a/b/`) rolls up under its
-  top-level card on the home page, appears as its own card inside the parent folder
-  page, and gets its own `#/f/a/b` page with a Library / parent breadcrumb.
+- Folders nest: a subfolder (e.g. `content/a/b/`) rolls up under its top-level card on the
+  home page, appears as its own card (listed first) inside the parent folder page, and gets
+  its own `#/f/a/b` page with a Library / parent breadcrumb.
+- A note's id comes from its filename only, so moving it between folders keeps its URL,
+  links and annotations. Keep filenames unique across all folders.
 - To add a collection, move/create `.md` files under `content/my-folder/` and add an entry
   in `config.js`:
   ```js
@@ -73,14 +85,16 @@ python3 -m http.server 8000
   collection `order`, interleaved. `content/how-this-site-works.md` uses `order: 0` so it
   stays first.
 - Standalone pages (self-contained `.html`, PDFs, …) that should open in a new tab instead
-  of the reader go in `content/links.json`:
+  of the reader go in `content/links.json`. Use `"url"` instead of `"file"` for another website:
   ```json
   [{ "id": "my-demo", "title": "My Demo", "summary": "What it is.",
      "tags": ["algorithms"], "color": "red", "order": 1,
-     "folder": "my-folder", "file": "my-folder/my-demo.html", "external": true }]
+     "folder": "my-folder", "file": "sites/my-folder/my-demo.html", "external": true }]
   ```
   `file` is repo-root-relative and must exist; `folder` should match a `config.js`
   collection so the link renders inside that folder's card. Rebuild the manifest after editing.
+  Multi-file or course resources live in `sites/` (see [What's inside](#11-whats-inside) and
+  [Project structure](#5-project-structure)); a single visual essay can sit beside its notes in `content/`.
 
 ### 3.2 Optional front matter
 
@@ -170,7 +184,17 @@ text, keep every `id`-free (no scripts), and verify with `node tools/build-manif
 ```text
 index.html                 page shell and icon sprite
 config.js                  name, hero text, theme default, maths macros, chip colours
-content/                   your notes + manifest.json (generated)
+content/                   notes, links.json and manifest.json (generated)
+  iitm-bs/                 Deep Learning: Quiz 1 exam traps
+    weekly-notes/          Weeks 1–9 and supplementary sheets
+  granular-dl-concepts/    single-topic deep dives
+  algorithmic-search/      TSP visual essay (standalone page)
+    ai-smps-iitm/notes/    AI SMPS Weeks 0–12, guidebook, workbook, mock quiz
+sites/                     hosted standalone pages, linked from content/links.json
+  deep-learning/           Quiz 2 cheat sheet (.html + .pdf)
+  ai-smps/                 Quiz 1 and 2 cheat sheets, quiz-2-lesson-lab/, practice-assignments/
+  quiz-2-papers/           solved papers and guides for both courses
+books/                     reference bookshelf (PDFs)
 assets/
   css/style.css            all styling (light/dark tokens at the top)
   js/
@@ -181,6 +205,7 @@ assets/
     annotate.js            highlights and notes
 vendor/                    marked, KaTeX, Mermaid, highlight.js (self-hosted, MIT/BSD/Apache)
 tools/build-manifest.mjs   manifest generator
+_originals/                local source copies, git-ignored (not published)
 ```
 
 ---
